@@ -141,7 +141,18 @@ body:has(#login.hidden) .foot{color:#766a66;padding:6px 16px 30px}
   #teamStats{padding:12px}
 }
 @media(prefers-reduced-motion:reduce){#trainer .btn,#admin .btn{transition:none}}
-</style></head><body><header class="app-header"><div class="app-header-inner"><div class="app-identity"><img src="assets/fve-crest.svg" alt="FVE Vereinswappen" width="66" height="80"><div><div class="club">FV 1920 EPPERTSHAUSEN E.V.</div><h1>FVE <span>MatchCenter</span></h1><p>Freundschaftsspiel-Melder · Version 10.0</p></div></div><div class="app-header-meta"><span>Ein Verein. Ein Team. Ein FVE.</span><small>© Markus Beier</small></div></div></header><main id="login" class="card welcome-card" aria-label="FVE MatchCenter Anmeldung">
+
+.app-install[hidden],.install-help[hidden]{display:none!important}
+.app-install{border-top:1px solid #eee6de;padding-top:15px;margin-top:16px}
+.app-install-button{display:flex;align-items:center;text-align:left;gap:11px;width:100%;border:1px solid #e8dfd1;background:#faf7f0;color:#471018;border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}
+.app-install-button img{width:34px;height:34px;border-radius:8px;flex:none}
+.app-install-button strong{display:block;font-size:12px;font-weight:800;line-height:1.35}
+.app-install-button small{display:block;font-size:10px;color:#81746c;margin-top:3px}
+.app-install-button .install-arrow{font-size:21px;color:#9c7423;margin-left:auto}
+.install-help{font-size:12px;line-height:1.5;color:#6b5354;padding:11px 1px 0}
+.app-install-button:focus-visible{outline:2px solid #c2943c;outline-offset:2px}
+@media(display-mode:standalone){.app-install{display:none!important}}
+</style><meta name="theme-color" content="#7c111b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="FVE MatchCenter"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png"></head><body><header class="app-header"><div class="app-header-inner"><div class="app-identity"><img src="assets/fve-crest.svg" alt="FVE Vereinswappen" width="66" height="80"><div><div class="club">FV 1920 EPPERTSHAUSEN E.V.</div><h1>FVE <span>MatchCenter</span></h1><p>Freundschaftsspiel-Melder · Version 10.0</p></div></div><div class="app-header-meta"><span>Ein Verein. Ein Team. Ein FVE.</span><small>© Markus Beier</small></div></div></header><main id="login" class="card welcome-card" aria-label="FVE MatchCenter Anmeldung">
   <section class="welcome-brand" aria-label="FV 1920 Eppertshausen">
     <div class="welcome-kicker"><span></span> FV 1920 EPPERTSHAUSEN E.V.</div>
     <div class="welcome-emblem"><img src="assets/fve-crest.svg" alt="Originales Vereinswappen des FV 1920 Eppertshausen" width="146" height="177"></div>
@@ -161,7 +172,7 @@ body:has(#login.hidden) .foot{color:#766a66;padding:6px 16px 30px}
       <button class="btn red" type="submit">Anmelden <span aria-hidden="true">→</span></button>
       <p id="loginMsg" role="status" aria-live="polite"></p>
     </form>
-    <div class="welcome-security"><span class="welcome-dot"></span> Geschützter Vereinszugang</div>
+    <div class="welcome-security"><span class="welcome-dot"></span> Geschützter Vereinszugang</div><div class="app-install" id="appInstall" hidden><button type="button" class="app-install-button" id="installApp" aria-expanded="false" aria-controls="installHelp"><img src="assets/app-icon-192.png" alt="" width="34" height="34"><span><strong>FVE MatchCenter installieren</strong><small>Direkt auf deinem Smartphone</small></span><span class="install-arrow" aria-hidden="true">↓</span></button><div id="installHelp" class="install-help" hidden role="status"></div></div>
   </section>
 </main><div id="trainer" class="hidden"><div class="card"><div class="app-eyebrow">TRAINERBEREICH · NEUE MELDUNG</div><h2>Neues Freundschaftsspiel</h2><p class="intro">Dein nächstes Spiel beginnt hier. Erfasse die Spieldaten und informiere die Jugendleitung.</p><div class="grid"><div class="full section"><span>01</span> Spielinformationen</div><div class="full matchup"><div><label>Mannschaft</label><select id="team" onchange="updateLeader()"><option>A1</option><option>B1</option><option>C1</option><option>D1</option><option>D2</option><option>E1</option><option>E2</option><option>F1</option><option>G1</option></select></div><span class="versus">VS</span><div class="full"><label for="opponent">Gegnermannschaft *</label><input id="opponent" required maxlength="200" placeholder="Name des gegnerischen Vereins"><div class="hint">Pflichtfeld – bitte den Gegner eintragen.</div></div></div><div class="full section"><span>02</span> Termin &amp; Spielort</div><div><label for="date">Datum *</label><input id="date" type="date" required oninput="this.setCustomValidity('')"></div><div><label for="time">Uhrzeit *</label><input id="time" type="time" required oninput="this.setCustomValidity('')"></div><div><label>Spielort</label><input id="venue" value="Sportzentrum Eppertshausen"></div><div class="full"><div id="leiterInfo"><b>Zuständiger Klassenleiter:</b> -</div></div><div><label>Spieltyp</label><select id="type"><option>Heimspiel</option><option>Auswärtsspiel</option></select></div><div><label>Spieleranzahl</label><input id="players" type="number"></div><div class="full section"><span>03</span> Weitere Informationen</div><div class="full"><label for="note">Bemerkung (optional)</label><textarea id="note" placeholder="Weitere Hinweise zum Spiel"></textarea></div><div class="full"><button class="btn green" onclick="saveReport()">Freundschaftsspiel melden</button><p class="sendnote">Die Jugendleitung erhält deine Meldung automatisch.</p></div></div></div></div><div id="admin" class="hidden"><div class="dashboard-title"><div class="app-eyebrow">JUGENDLEITUNG · MATCHCENTER</div><h2>Alle Spielmeldungen im Blick.</h2><p>Deine zentrale Übersicht für den Jugendfußball.</p></div><div class="stats"><div class="stat"><div id="total" class="num">0</div>Gesamt</div><div class="stat"><div id="open" class="num">0</div>Offen</div><div class="stat"><div id="done" class="num">0</div>Bestätigt</div></div><div class="card dashboard-card"><div class="app-eyebrow">SPIELVERWALTUNG</div><h2>Jugendleiter-Dashboard</h2><p class="intro">Zentrale Spielmeldungen · FVE MatchCenter</p><div class="grid dashboard-filters"><div><label>Spieljahr</label><input id="filterYear" type="number" min="2000" max="2100" placeholder="Alle Jahre"></div><div><label>Mannschaft</label><select id="filterTeam"><option value="">Alle Mannschaften</option><option>A1</option><option>B1</option><option>C1</option><option>D1</option><option>D2</option><option>E1</option><option>E2</option><option>F1</option><option>G1</option></select></div><div><label>Status</label><select id="filterStatus"><option value="">Alle Status</option><option value="open">Offen</option><option value="forwarded">Weitergeleitet</option><option value="confirmed">Bestätigt</option><option value="cancelled">Abgesagt</option></select></div><div><label>Bereich</label><select id="filterView"><option value="active">Aktiv</option><option value="archive">Archiv</option><option value="trash">Papierkorb</option></select></div><div class="full"><label>Suche</label><input id="filterSearch" placeholder="Gegner, Mannschaft oder Meldungsnummer"></div><div class="full dashboard-actions"><button class="btn red" id="applyFilters">Anzeigen</button> <button class="btn gold" id="exportCsv">Excel-Export</button> <button class="btn gold" id="logoutAdmin">Abmelden</button></div></div><p id="adminMsg" role="status"></p><div id="teamStats"></div><div id="list"></div><div class="dashboard-pagination"><button class="btn gold" id="previousPage">Zurück</button> <span id="pageInfo"></span> <button class="btn gold" id="nextPage">Weiter</button></div></div></div><footer class="foot"><strong>FVE MatchCenter</strong> · Gemeinsam für unseren Jugendfußball</footer><script>const leaders={'A1':'Peter Lotz','B1':'Peter Lotz','C1':'Frank Weber','D1':'Robert Baviera','D2':'Robert Baviera','E1':'Manfred Speck','E2':'Manfred Speck','F1':'Jochen Becker','G1':'Jochen Becker'};function updateLeader(){leiterInfo.innerHTML='<b>Zuständiger Klassenleiter:</b> '+(leaders[team.value]||'-');}
 async function saveReport(){
@@ -285,4 +296,25 @@ async function render(){
 el("applyFilters").onclick=()=>{page=1;render();};el("previousPage").onclick=()=>{if(page>1){page--;render();}};el("nextPage").onclick=()=>{if(page*50<totalRows){page++;render();}};
 el("logoutAdmin").onclick=async()=>{try{await api("/admin/logout",{method:"POST"});}catch{}showLogin();};
 el("exportCsv").onclick=async()=>{try{const response=await api("/admin/export?"+params());const url=URL.createObjectURL(await response.blob());const a=node("a");a.href=url;a.download="FVE-Spielmeldungen.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){el("adminMsg").textContent=e.message;}};
+</script><script>
+(() => {
+  const box=document.getElementById('appInstall'), button=document.getElementById('installApp'), help=document.getElementById('installHelp');
+  const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  let installPrompt=null;
+  if(!installed())box.hidden=false;
+  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(!installed())box.hidden=false;});
+  window.addEventListener('appinstalled',()=>{box.hidden=true;installPrompt=null;});
+  button.addEventListener('click',async()=>{
+    if(installed()){box.hidden=true;return;}
+    if(installPrompt){
+      const prompt=installPrompt;installPrompt=null;
+      try{await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted'){box.hidden=true;return;}}catch{}
+    }
+    const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    const android=/Android/i.test(navigator.userAgent);
+    help.textContent=apple?'In Safari: Teilen → Zu Home-Bildschirm hinzufügen. Falls angezeigt, „Als Web-App öffnen“ aktivieren. Dann auf Hinzufügen tippen.':android?'Öffne das Chrome-Menü (⋮) und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.':'Öffne das Browsermenü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“, falls verfügbar.';
+    help.hidden=!help.hidden;button.setAttribute('aria-expanded',String(!help.hidden));
+  });
+  if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));}
+})();
 </script></body></html>

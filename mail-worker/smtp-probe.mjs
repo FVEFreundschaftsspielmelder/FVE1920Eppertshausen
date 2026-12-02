@@ -1,7 +1,9 @@
-// Isolated development diagnostic: no credentials, AUTH, MAIL, RCPT or DATA.
-// It must only be invoked through the authenticated Cloudflare editor preview.
+// Isolated development diagnostics. No MAIL, RCPT or DATA in either probe.
+// The optional authentication test uses only the existing runtime secret.
+// These probes must only be invoked through the authenticated editor preview.
 const SERVER = Object.freeze({ hostname: "mail.gmx.net", port: 465 });
 const EHLO = "EHLO fve-spielmeldungen.ctsksyhdrh.workers.dev\r\n";
+const MAILBOX = "fve.markus@gmx.de";
 
 function category(error) {
   const message = String(error?.message ?? "").toLowerCase();
@@ -15,7 +17,26 @@ function category(error) {
   return "other";
 }
 
-export async function probeSmtp(connect, timeoutMs = 10000) {
+export function probeSmtp(connect, timeoutMs = 10000) {
+  return inspect(connectionOnly(), connect, timeoutMs);
+}
+
+function connectionOnly() { return { authenticate: false }; }
+
+export function probeSmtpAuthentication(connect, secret, timeoutMs = 10000) {
+  if (typeof secret !== "string" || secret.length === 0) {
+    return Promise.resolve({ ok: false, stage: "configuration", kind: "missing-secret" });
+  }
+  return inspect({ authenticate: true, secret }, connect, timeoutMs);
+}
+
+function base64Utf8(value) {
+  let binary = "";
+  for (const byte of new TextEncoder().encode(value)) binary += String.fromCharCode(byte);
+  return btoa(binary);
+}
+
+async function inspect(options, connect, timeoutMs) {
   let socket, reader, writer, timer;
   let stage = "connect";
   const decoder = new TextDecoder("utf-8");
@@ -67,7 +88,22 @@ export async function probeSmtp(connect, timeoutMs = 10000) {
     const reply = await readReply();
     if (reply.code !== 250) return { ok: false, stage, code: reply.code };
     const authLoginAdvertised = reply.messages.some((line) => /^AUTH(?:[ =])(?:.*\s)?LOGIN(?:\s|$)/i.test(line));
-    return { ok: true, stage: "ehlo", code: 250, authLoginAdvertised };
+    if (!options.authenticate) return { ok: true, stage: "ehlo", code: 250, authLoginAdvertised };
+    if (!authLoginAdvertised) return { ok: false, stage: "auth-capability", code: 250 };
+
+    async function command(value, expected, nextStage) {
+      stage = nextStage;
+      await writer.write(new TextEncoder().encode(value + "\r\n"));
+      const response = await readReply();
+      return { ok: response.code === expected, stage, code: response.code };
+    }
+
+    const auth = await command("AUTH LOGIN", 334, "auth-command");
+    if (!auth.ok) return auth;
+    const username = await command(base64Utf8(MAILBOX), 334, "auth-username");
+    if (!username.ok) return username;
+    // Nothing after password acceptance: close without MAIL FROM, RCPT or DATA.
+    return await command(base64Utf8(options.secret), 235, "auth-password");
   };
 
   try {
@@ -86,4 +122,27 @@ export async function probeSmtp(connect, timeoutMs = 10000) {
     try { reader?.releaseLock(); } catch { /* pending read */ }
     try { writer?.releaseLock(); } catch { /* pending write */ }
   }
+}
+
+// Only for the private editor preview. Use an isolate-local latch AND the
+// existing five-per-minute rate limiter (consume the whole window in one call)
+// so the preview's automatic requests do not cause repeated login attempts.
+export function createAuthProbeHandler(authenticate) {
+  let attempted = false;
+  const json = (body, status = 200) => Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+  return async (request, env) => {
+    if (request.method !== "GET" || new URL(request.url).pathname !== "/diagnose-gmx-auth") {
+      return new Response("Not found", { status: 404 });
+    }
+    if (attempted) return json({ ok: false, stage: "guard", kind: "already-attempted" }, 429);
+    if (!env.GMX_APP_PASSWORD || typeof env.MAIL_RATE_LIMITER?.limit !== "function") {
+      return json({ ok: false, stage: "configuration", kind: "missing-binding" }, 503);
+    }
+    attempted = true;
+    try {
+      const allowed = await env.MAIL_RATE_LIMITER.limit({ key: "diagnostic-auth-20261202", delta: 5 });
+      if (allowed.success !== true) return json({ ok: false, stage: "guard", kind: "rate-limit" }, 429);
+    } catch { return json({ ok: false, stage: "guard", kind: "rate-limit-unavailable" }, 503); }
+    return json(await authenticate(env.GMX_APP_PASSWORD));
+  };
 }

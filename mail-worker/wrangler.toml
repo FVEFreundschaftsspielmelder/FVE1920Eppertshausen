@@ -1,0 +1,15 @@
+name = "fve-spielmeldungen"
+main = "worker.mjs"
+compatibility_date = "2026-12-02"
+keep_vars = true
+
+[vars]
+SITE_ORIGIN = "https://fvefreundschaftsspielmelder.github.io"
+
+[[ratelimits]]
+name = "MAIL_RATE_LIMITER"
+namespace_id = "1001"
+
+[ratelimits.simple]
+limit = 5
+period = 60

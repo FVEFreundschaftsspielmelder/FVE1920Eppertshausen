@@ -21,48 +21,52 @@ async function loginUser() {
         loginMsg.textContent = 'Login fehlgeschlagen';
     }
 }
-function saveReport(){
-
-    const leader = leaders[team.value] || '-';
-
-    const form = document.createElement('form');
-
-    form.method = 'POST';
-    form.action = 'https://formsubmit.co/fve.markus@gmx.de';
-
-const fields = {
-    "_subject": "Neue Freundschaftsspiel-Meldung",
-    "_captcha": "false",
-    "_template": "table",
-    "_next": "https://fvefreundschaftsspielmelder.github.io/FVE1920Eppertshausen/danke.html",
-    "_autoresponse": "Vielen Dank. Die Meldung wurde erfolgreich an die Jugendleitung übermittelt.",
-
-        "Mannschaft": team.value,
-        "Klassenleiter": leader,
-        "Datum": date.value,
-        "Uhrzeit": time.value,
-        "Spielort": venue.value,
-        "Gastmannschaft": opponent.value,
-        "Spieltyp": type.value,
-        "Spieleranzahl": players.value,
-        "Bemerkung": note.value
-
+async function saveReport(){
+    const submitButton = document.querySelector('#trainer button[onclick="saveReport()"]');
+    if (submitButton?.disabled) return;
+    const getValue = id => document.getElementById(id).value;
+    const teamValue = getValue('team');
+    const fields = {
+        "Mannschaft": teamValue,
+        "Klassenleiter": leaders[teamValue] || '-',
+        "Datum": getValue('date'),
+        "Uhrzeit": getValue('time'),
+        "Spielort": getValue('venue'),
+        "Gastmannschaft": getValue('opponent'),
+        "Spieltyp": getValue('type'),
+        "Spieleranzahl": getValue('players'),
+        "Bemerkung": getValue('note')
     };
-    console.log(fields);
-    Object.entries(fields).forEach(([name, value]) => {
-
-        const input = document.createElement('input');
-
-        input.type = 'hidden';
-        input.name = name;
-        input.value = value;
-
-        form.appendChild(input);
-
-    });
-
-    document.body.appendChild(form);
-alert('FormSubmit wird jetzt aufgerufen');
-
-    form.submit();
+    const previousLabel = submitButton?.textContent;
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Wird gesendet …';
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 25000);
+    try {
+        const response = await fetch('https://fve-spielmeldungen.ctsksyhdrh.workers.dev/meldung', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(fields),
+            signal: controller.signal
+        });
+        if (response.status === 204) {
+            window.location.assign('danke.html');
+            return;
+        }
+        if (response.status === 429) {
+            alert('Zu viele Meldungen in kurzer Zeit. Bitte warte mindestens eine Minute und versuche es erneut.');
+        } else {
+            alert('Der E-Mail-Versand wurde nicht bestätigt. Deine Eingaben bleiben erhalten. Bitte kläre den Empfang mit der Jugendleitung vor einem erneuten Versuch.');
+        }
+    } catch (error) {
+        alert('Der E-Mail-Versand wurde nicht bestätigt. Deine Eingaben bleiben erhalten. Bitte prüfe die Verbindung und kläre den Empfang vor einem erneuten Versuch.');
+    } finally {
+        clearTimeout(timeout);
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = previousLabel;
+        }
+    }
 }function markDone(id){let r=JSON.parse(localStorage.getItem('fve_reports_v9')||'[]');let x=r.find(a=>a.id===id);if(x)x.status='done';localStorage.setItem('fve_reports_v9',JSON.stringify(r));render();}function removeEntry(id){let r=JSON.parse(localStorage.getItem('fve_reports_v9')||'[]').filter(a=>a.id!==id);localStorage.setItem('fve_reports_v9',JSON.stringify(r));render();}function render(){let r=JSON.parse(localStorage.getItem('fve_reports_v9')||'[]');total.textContent=r.length;open.textContent=r.filter(x=>x.status==='open').length;done.textContent=r.filter(x=>x.status==='done').length;list.innerHTML=r.map(a=>`<div class='entry'><b>${a.team}</b><br>${a.date} ${a.time}<br>${a.opponent}<br>${a.type}<br><button class='btn green' onclick='markDone(${a.id})'>Gemeldet</button> <button class='btn danger' onclick='removeEntry(${a.id})'>Löschen</button></div>`).join('');}function exportBackup(){let d=localStorage.getItem('fve_reports_v9')||'[]';let b=new Blob([d],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='FVE_Backup_v95.json';a.click();}function importBackup(e){let f=e.target.files[0];let r=new FileReader();r.onload=function(){localStorage.setItem('fve_reports_v9',r.result);render();};r.readAsText(f);}</script></body></html>

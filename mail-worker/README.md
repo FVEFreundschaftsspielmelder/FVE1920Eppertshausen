@@ -14,6 +14,12 @@
 
 `npx --yes wrangler@latest deploy --dry-run --outdir <temporärer-Ordner>` (im Verzeichnis `mail-worker`): **bestanden**, Wrangler 4.170.0. Ausgabe bestätigte beide Bindungen (`MAIL_RATE_LIMITER`, `SITE_ORIGIN`), **keine Bereitstellung**.
 
+## Frontend-Anbindung (Entwicklungsbranch)
+
+Sicherung vor der Anbindung: `sicherung-vor-frontend-gmx-20261202T172454Z` auf Worker-Commit `b0cf85b` (remote verifiziert). Ausschließlich `saveReport()` in `index.html` geändert. Der Code vor und nach dieser Funktion ist byteidentisch, einschließlich CRLF-Zeilenenden; Login, Design, Adminbereich und `danke.html` wurden nicht geändert. Alle neun bisherigen Felder werden als JSON an den Worker gesendet. Nur HTTP 204 führt zu `danke.html`. Bei Fehler/Timeout bleiben die Eingaben erhalten; der Sendebutton wird wieder freigegeben. Keine FormSubmit-Übermittlung im Entwicklungsstand.
+
+`node --test mail-worker/tests/*.test.mjs`: **18/18 bestanden**, inklusive 9 Frontend-Tests (korrektes JSON, 204, 200/4xx/5xx, Netzwerkfehler und Timeout). Alle Szenarien nutzen Mocks; kein echter Versand und keine Veröffentlichung. Die noch aktive Worker-Fassung antwortete beim öffentlichen GET weiterhin mit `Hello World!`.
+
 ## Vor Aktivierung
 
 1. Im Cloudflare-Konto die vorhandenen Produktions-Einstellungen prüfen, insbesondere nur die Existenz des Secrets `GMX_APP_PASSWORD` (nicht den Wert).

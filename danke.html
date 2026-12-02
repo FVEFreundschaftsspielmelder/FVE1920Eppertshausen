@@ -1,51 +1,109 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spielmeldung erfolgreich | FVE MatchCenter</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 16% 0%,#fbf3e1,transparent 48%),linear-gradient(135deg,#f7f6f3,#eee9e2);font:16px/1.6 system-ui;color:#24252a}.card{width:100%;max-width:520px;border-radius:24px;overflow:hidden;background:white;border:1px solid #e8dfd1;text-align:center;box-shadow:0 24px 80px #42151c21}.brand{position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 20%,#c33a2b 0,transparent 60%),linear-gradient(145deg,#9a1820,#710e17 58%,#36080e);padding:25px 22px;color:#fff;border-bottom:4px solid #d4af37}.brand::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(130deg,transparent 0 42px,#ffffff0d 43px 44px,transparent 45px 96px)}.brand img{width:77px;height:auto;display:block;margin:0 auto 13px;filter:drop-shadow(0 8px 9px #26070e66)}.brand strong{font-size:24px;letter-spacing:-.5px}.brand strong span{color:#f2ce76}.brand small{display:block;letter-spacing:1.4px;font-size:9px;color:#ffe1a0;font-weight:800}.content{position:relative;padding:33px 28px 32px}.mark{display:grid;place-items:center;margin:auto;width:58px;height:58px;border-radius:50%;background:#f5edd9;border:1px solid #dfc890;color:#8b6723;font-size:31px;font-weight:800}h1{color:#471018;line-height:1.16;font-size:29px;letter-spacing:-.6px;margin:17px 0 12px}p{color:#686368;font-size:15px;margin:0}.btn{display:block;background:linear-gradient(105deg,#7c111b,#ad2528);color:white;text-decoration:none;padding:15px;border-radius:11px;font-weight:700;margin-top:25px;box-shadow:0 8px 18px #a51d2026}.btn:hover{filter:brightness(.93)}.foot{font-size:11px;color:#82756a;margin-top:18px}
-/* Two-second, silent club-colour celebration */
-.celebration{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#861d28 0,#4a0c14 50%,#26050b 100%);animation:celebration-away 2s ease both}
-.celebration::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(130deg,transparent 0 52px,#ffffff08 53px 54px,transparent 55px 110px)}
-.celebration .crest{position:absolute;left:50%;top:50%;width:clamp(72px,13vw,120px);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 6px 24px #d4af3744);opacity:.88}
-.celebration .spark{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:var(--colour);box-shadow:0 0 8px var(--colour);opacity:0;animation:spark-burst 1.08s cubic-bezier(.12,.58,.32,1) var(--delay) both}
-.celebration .ring{position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;border:1px solid #f3cf77;border-radius:50%;opacity:0;animation:ring-burst .85s ease-out var(--delay) both}
-body.celebrating .card{animation:success-reveal .38s cubic-bezier(.18,.7,.25,1) 2s both}
-@keyframes spark-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}13%{opacity:1}72%{opacity:.9}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2)}}
-@keyframes ring-burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}15%{opacity:.8}100%{opacity:0;transform:translate(-50%,-50%) scale(10)}}
-@keyframes celebration-away{0%,88%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+
+/* Cinematic, silent FVE fireworks – 4.8 seconds */
+.celebration{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none;isolation:isolate;background:radial-gradient(ellipse at 50% 70%,#59131c 0,#26080e 54%,#120307 100%);animation:celebration-away 4.8s ease both}
+.celebration canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.celebration .crest{position:absolute;left:50%;top:50%;width:clamp(100px,18vw,190px);height:auto;transform:translate(-50%,-50%);opacity:.09;filter:drop-shadow(0 0 25px #d4af3744)}
+body.celebrating .card{animation:success-reveal .45s cubic-bezier(.18,.7,.25,1) 4.8s both}
+@keyframes celebration-away{0%,91%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @keyframes success-reveal{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.celebration{display:none!important}body.celebrating .card{animation:none!important}}
 </style></head><body><main class="card"><div class="brand"><img src="assets/fve-crest.svg" alt="FVE Vereinswappen" width="77" height="93"><strong>FVE <span>MatchCenter</span></strong><small>FV 1920 EPPERTSHAUSEN E.V.</small></div><div class="content"><div class="mark" aria-hidden="true">✓</div><h1>Spiel erfolgreich gemeldet!</h1><p>Deine Freundschaftsspiel-Meldung wurde an die Jugendleitung übermittelt.</p><a class="btn" href="./index.html">Zurück zum MatchCenter →</a><p class="foot">Ein Verein. Ein Team. Ein FVE.</p></div></main><script>
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const overlay = document.createElement('div');
-  overlay.className = 'celebration';
-  overlay.setAttribute('aria-hidden', 'true');
-  const crest = document.createElement('img');
-  crest.className = 'crest';
-  crest.src = 'assets/fve-crest.svg';
-  crest.alt = '';
-  overlay.append(crest);
-  const colours = ['#e7b944','#ffe6a4','#fffdf7','#ef4d4d','#ff8c83'];
-  const bursts = [[30,35,0.12],[70,32,0.48],[50,68,0.81]];
-  const compact = innerWidth < 600;
-  for (const [x,y,delay] of bursts) {
-    const ring = document.createElement('span');
-    ring.className = 'ring';
-    ring.style.setProperty('--x',x+'%');
-    ring.style.setProperty('--y',y+'%');
-    ring.style.setProperty('--delay',delay+'s');
-    overlay.append(ring);
-    const count = compact ? 25 : 35;
-    for (let i=0;i<count;i++) {
-      const spark = document.createElement('span');
-      spark.className = 'spark';
-      const angle = i * 2*Math.PI/count + Math.random()*.18;
-      const radius = (compact ? 72 : 125) + Math.random()*(compact ? 52 : 75);
-      const values = {'--x':x+'%','--y':y+'%','--dx':Math.cos(angle)*radius+'px','--dy':Math.sin(angle)*radius+'px','--size':(3+Math.random()*4)+'px','--colour':colours[i%colours.length],'--delay':(delay+Math.random()*.07)+'s'};
-      for (const [key,value] of Object.entries(values)) spark.style.setProperty(key,value);
-      overlay.append(spark);
-    }
+  const DURATION=4800, overlay=document.createElement('div'), canvas=document.createElement('canvas'), crest=document.createElement('img');
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  overlay.className='celebration';overlay.setAttribute('aria-hidden','true');
+  crest.className='crest';crest.src='assets/fve-crest.svg';crest.alt='';
+  overlay.append(crest,canvas);
+  const colours=['#ffdb79','#ffeab7','#fff8e9','#ff4b4c','#f69a8b'];
+  const rockets=[
+    {from:.19,to:.25,top:.29,start:80,rise:920,colour:0},
+    {from:.77,to:.73,top:.33,start:330,rise:930,colour:3},
+    {from:.49,to:.49,top:.20,start:660,rise:970,colour:2},
+    {from:.10,to:.32,top:.47,start:1130,rise:900,colour:3},
+    {from:.88,to:.66,top:.43,start:1500,rise:990,colour:0}
+  ];
+  let w=0,h=0,ratio=1,scale=1,raf=0,finished=false;
+  function resize(){
+    w=innerWidth;h=innerHeight;ratio=Math.min(devicePixelRatio||1,2);
+    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+    ctx.setTransform(ratio,0,0,ratio,0,0);scale=Math.min(w,h);
   }
-  document.body.classList.add('celebrating');
-  document.body.append(overlay);
-  setTimeout(() => overlay.remove(), 2000);
-  setTimeout(() => document.body.classList.remove('celebrating'), 2400);
+  function rnd(min,max){return min+Math.random()*(max-min)}
+  const compact=innerWidth<600;
+  for(const [index,r] of rockets.entries()){
+    const n=compact?62:100;
+    r.particles=Array.from({length:n},(_,i)=>{
+      const angle=i*2*Math.PI/n+rnd(-.07,.07);
+      const tier=i%3===0?.67:1;
+      return {angle,reach:rnd(.76,1.14)*tier,colour:i%6===0?colours[2]:i%5===0?colours[1]:colours[r.colour],size:rnd(1.0,2.4),life:rnd(1370,2010),twist:rnd(-.13,.13)};
+    });
+    r.radius=(index===2?.29:.235);
+  }
+  const stars=Array.from({length:compact?24:48},()=>({x:Math.random(),y:rnd(0,.82),size:rnd(.4,1.2),alpha:rnd(.12,.34)}));
+  function launchPos(r,t){
+    const p=Math.max(0,Math.min(1,t));
+    return {x:(r.from+(r.to-r.from)*(p*p*(3-2*p)))*w,y:h*(1.025+(r.top-1.025)*p)};
+  }
+  function trail(x1,y1,x2,y2,colour,alpha,width){
+    ctx.globalAlpha=Math.max(0,Math.min(1,alpha));ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.lineCap='round';
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  function dot(x,y,size,colour,alpha,glow=0){
+    ctx.globalAlpha=Math.max(0,Math.min(1,alpha));ctx.fillStyle=colour;ctx.shadowColor=colour;ctx.shadowBlur=glow;
+    ctx.beginPath();ctx.arc(x,y,size,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+  }
+  function burstPos(r,p,age){
+    const t=Math.max(0,age/1000),spread=1-Math.exp(-2.45*t);
+    const radius=scale*r.radius*p.reach*spread, angle=p.angle+p.twist*t;
+    return {x:r.to*w+Math.cos(angle)*radius,y:r.top*h+Math.sin(angle)*radius+scale*.048*t*t};
+  }
+  function frame(now){
+    if(finished)return;
+    const elapsed=now-start;
+    ctx.clearRect(0,0,w,h);
+    ctx.globalCompositeOperation='source-over';
+    for(const s of stars)dot(s.x*w,s.y*h,s.size,'#f6dfb0',s.alpha);
+    ctx.globalCompositeOperation='lighter';
+    for(const r of rockets){
+      const age=elapsed-r.start;
+      if(age<0)continue;
+      if(age<r.rise){
+        const p=age/r.rise,head=launchPos(r,p);
+        for(let i=18;i>0;i--){
+          const a=launchPos(r,p-i*.012),b=launchPos(r,p-(i-1)*.012);
+          trail(a.x,a.y,b.x,b.y,colours[r.colour],(1-i/19)*.78,1.1+(1-i/19)*2.1);
+        }
+        dot(head.x,head.y,2.8,'#fff5cd',.95,15);
+        for(let i=1;i<=5;i++){
+          const a=launchPos(r,p-i*.028),j=Math.sin(elapsed*.025+i*2.7)*i*1.6;
+          dot(a.x+j,a.y+i*2,1.1,colours[r.colour],.55-i*.06,3);
+        }
+        continue;
+      }
+      const burst=age-r.rise;
+      if(burst>2100)continue;
+      for(const particle of r.particles){
+        if(burst>particle.life)continue;
+        const t=burst/particle.life;
+        const opacity=Math.max(0,(1-t)**.72);
+        const point=burstPos(r,particle,burst);
+        const prev=burstPos(r,particle,Math.max(0,burst-58));
+        const older=burstPos(r,particle,Math.max(0,burst-115));
+        trail(older.x,older.y,prev.x,prev.y,particle.colour,opacity*.20,particle.size*.65);
+        trail(prev.x,prev.y,point.x,point.y,particle.colour,opacity*.58,particle.size*.9);
+        dot(point.x,point.y,Math.max(.5,particle.size*(1-t*.58)),particle.colour,opacity,5);
+      }
+    }
+    ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+    if(elapsed<DURATION)raf=requestAnimationFrame(frame);
+  }
+  function finish(){if(finished)return;finished=true;cancelAnimationFrame(raf);removeEventListener('resize',resize);overlay.remove();}
+  document.body.classList.add('celebrating');document.body.append(overlay);resize();
+  addEventListener('resize',resize,{passive:true});
+  const start=performance.now();raf=requestAnimationFrame(frame);
+  setTimeout(finish,DURATION);setTimeout(()=>document.body.classList.remove('celebrating'),DURATION+480);
 })();
 </script></body></html>

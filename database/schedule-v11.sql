@@ -47,3 +47,25 @@ AND EXISTS (
 BEGIN
   SELECT RAISE(ABORT,'PLATZ_BELEGT');
 END;
+
+-- Recurring bookings are internal club data; never expose or commit live contact data.
+CREATE TABLE IF NOT EXISTS schedule_training_rules (
+  id TEXT PRIMARY KEY,
+  team TEXT NOT NULL,
+  weekday INTEGER NOT NULL CHECK(weekday BETWEEN 1 AND 7),
+  start_time TEXT NOT NULL,
+  end_time TEXT NOT NULL,
+  resource_id TEXT,
+  valid_from TEXT,
+  valid_to TEXT,
+  enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1))
+);
+CREATE TABLE IF NOT EXISTS schedule_training_exceptions (
+  rule_id TEXT NOT NULL REFERENCES schedule_training_rules(id) ON DELETE CASCADE,
+  date TEXT NOT NULL,
+  cancelled INTEGER NOT NULL DEFAULT 0 CHECK(cancelled IN (0,1)),
+  start_time TEXT,
+  end_time TEXT,
+  resource_id TEXT,
+  PRIMARY KEY(rule_id,date)
+);

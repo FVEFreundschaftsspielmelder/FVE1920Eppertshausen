@@ -53,6 +53,8 @@ const effective=m=>m.home===true&&!MOOT.has(m.status)&&!m.deleted_at;
 // Match records without a known resource/time cannot be silently treated as free.
 export function checkOccupancy(candidate,matches,settings){
   if(candidate.home!==true)return {state:'away',conflicts:[],unresolved:[]};
+  const selectedResource=settings.resources?.find(r=>r.id===candidate.resourceId);
+  if(selectedResource?.enabled===false)return {state:'unavailable',reason:'Dieser Platz ist nicht freigegeben',conflicts:[],unresolved:[]};
   const candidateSlot=interval(candidate,settings);
   if(!candidateSlot)return {state:'incomplete',reason:'Spielzeit oder Platz nicht konfiguriert',conflicts:[],unresolved:[]};
   const relevant=matches.filter(m=>effective(m)&&(!candidate.id||m.id!==candidate.id)&&(!candidate.officialId||m.officialId!==candidate.officialId));

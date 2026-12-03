@@ -151,14 +151,14 @@
     {"id":"a1-1","team":"A1","weekday":1,"start":"19:00","end":"20:30","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Flexible gemeinsame Großfeldnutzung; bei Spielanfragen konkrete Teilfläche abstimmen."},
     {"id":"a1-3","team":"A1","weekday":3,"start":"18:30","end":"20:00","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Flexible gemeinsame Großfeldnutzung; bei Spielanfragen konkrete Teilfläche abstimmen."},
     {"id":"a1-5","team":"A1","weekday":5,"start":"19:00","end":"20:30","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Flexible gemeinsame Großfeldnutzung; bei Spielanfragen konkrete Teilfläche abstimmen."},
-    {"id":"senior-1a-2","team":"1A","weekday":2,"start":"19:15","end":"20:45","venue":"Trainingsfläche noch offen","resourceId":null},
-    {"id":"senior-1a-4","team":"1A","weekday":4,"start":"19:15","end":"20:45","venue":"Trainingsfläche noch offen","resourceId":null},
-    {"id":"senior-1b-2","team":"1B","weekday":2,"start":"19:30","end":"21:00","venue":"Trainingsfläche noch offen","resourceId":null},
-    {"id":"senior-1b-4","team":"1B","weekday":4,"start":"19:30","end":"21:00","venue":"Trainingsfläche noch offen","resourceId":null},
-    {"id":"senior-ah-3","team":"AH","weekday":3,"start":"19:30","end":"21:00","venue":"Trainingsfläche noch offen","resourceId":null}
+    {"id":"senior-1a-2","team":"1A","weekday":2,"start":"19:15","end":"20:45","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Gleichzeitige Nutzung durch 1A und 1B; konkrete Aufteilung vor Ort abstimmen."},
+    {"id":"senior-1a-4","team":"1A","weekday":4,"start":"19:15","end":"20:45","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Gleichzeitige Nutzung durch 1A und 1B; konkrete Aufteilung vor Ort abstimmen."},
+    {"id":"senior-1b-2","team":"1B","weekday":2,"start":"19:30","end":"21:00","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Gleichzeitige Nutzung durch 1A und 1B; konkrete Aufteilung vor Ort abstimmen."},
+    {"id":"senior-1b-4","team":"1B","weekday":4,"start":"19:30","end":"21:00","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Gleichzeitige Nutzung durch 1A und 1B; konkrete Aufteilung vor Ort abstimmen."},
+    {"id":"senior-ah-3","team":"AH","weekday":3,"start":"19:30","end":"21:00","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross"}
   ],
   "trainingExceptions": [],
-  "trainingSource": "Trainingszeiten Jugend und Senioren, Platzzuordnung der Jugend durch Jugendleitung – Stand 03.12.2026; Seniorenflächen und Ferien noch offen",
+  "trainingSource": "Trainingszeiten Jugend und Senioren, Platzzuordnung durch Jugendleitung – Stand 03.12.2026; Ferien noch offen",
   "pending": [
     "Bestätigen der tatsächlichen Platzhälften und Wechselpuffer.",
     "F-/G-Spielzeiten je Spielform hinterlegen.",

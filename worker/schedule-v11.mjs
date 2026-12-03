@@ -58,6 +58,29 @@ const intersects=(a,b)=>a.some(x=>b.includes(x));
 const overlaps=(a,b)=>a.start<b.end&&b.start<a.end;
 const effective=m=>m.home===true&&!MOOT.has(m.status)&&!m.deleted_at;
 
+
+/** Expand recurring training in the requested date range, using local civil dates.
+ * Real training rules are loaded only from the protected database.
+ */
+export function expandTrainingSlots(rules,from,to,exceptions=[]){
+  const first=wallMinute(from,'00:00'),last=wallMinute(to,'00:00');
+  if(first===null||last===null||last<first||last-first>31*DAY)return [];
+  const out=[];
+  for(let day=first;day<=last;day+=DAY){
+    const date=fromWall(day).date,weekday=(new Date(day*60000).getUTCDay()+6)%7+1;
+    for(const rule of rules||[]){
+      if(rule.enabled===false||rule.weekday!==weekday||rule.validFrom&&date<rule.validFrom||rule.validTo&&date>rule.validTo)continue;
+      const ex=exceptions.find(x=>x.ruleId===rule.id&&x.date===date);
+      if(ex?.cancelled)continue;
+      const start=ex?.start||rule.start,end=ex?.end||rule.end;
+      const fromMinute=wallMinute(date,start),toMinute=wallMinute(date,end);
+      if(fromMinute===null||toMinute===null||toMinute<=fromMinute)continue;
+      out.push({id:'training:'+rule.id+':'+date,kind:'training',date,time:start,team:rule.team,opponent:'Training',home:true,status:'scheduled',resourceId:ex?.resourceId??rule.resourceId,duration:{play:toMinute-fromMinute,break:0,before:0,after:0}});
+    }
+  }
+  return out;
+}
+
 // Match records without a known resource/time cannot be silently treated as free.
 export function checkOccupancy(candidate,matches,settings){
   if(candidate.home!==true)return {state:'away',conflicts:[],unresolved:[]};
@@ -67,7 +90,9 @@ export function checkOccupancy(candidate,matches,settings){
   if(mismatch)return {state:'unavailable',reason:mismatch,conflicts:[],unresolved:[]};
   const candidateSlot=interval(candidate,settings);
   if(!candidateSlot)return {state:'incomplete',reason:'Spielzeit oder Platz nicht konfiguriert',conflicts:[],unresolved:[]};
-  const relevant=matches.filter(m=>effective(m)&&(!candidate.id||m.id!==candidate.id)&&(!candidate.officialId||m.officialId!==candidate.officialId));
+  const startDate=fromWall(candidateSlot.start-DAY).date,endDate=fromWall(candidateSlot.end+7*DAY).date;
+  const recurring=expandTrainingSlots(settings.trainingRules,startDate,endDate,settings.trainingExceptions);
+  const relevant=[...matches,...recurring].filter(m=>effective(m)&&(!candidate.id||m.id!==candidate.id)&&(!candidate.officialId||m.officialId!==candidate.officialId));
   const occupied=[],unresolved=[];
   for(const match of relevant){
     const slot=interval(match,settings);
@@ -93,7 +118,7 @@ export function checkOccupancy(candidate,matches,settings){
 
 // Opt-in morning notification content. The transport is deliberately separate.
 export function dailyHomeSummary(matches,date){
-  const seen=new Set(),games=matches.filter(m=>effective(m)&&m.date===date&&m.status!=='open'&&m.status!=='forwarded'&&wallMinute(m.date,m.time)!==null).filter(m=>{
+  const seen=new Set(),games=matches.filter(m=>effective(m)&&m.kind!=='training'&&m.date===date&&m.status!=='open'&&m.status!=='forwarded'&&wallMinute(m.date,m.time)!==null).filter(m=>{
     const id=m.officialId||m.id;if(id&&seen.has(id))return false;if(id)seen.add(id);return true;
   }).sort((a,b)=>a.time.localeCompare(b.time));
   return {title:'⚽ Heute spielt der FVE!',body:games.map(m=>`${m.time} Uhr – ${m.team} gegen ${m.opponent}`).join('\n'),count:games.length};

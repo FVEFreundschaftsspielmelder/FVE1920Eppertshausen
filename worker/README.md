@@ -10,3 +10,7 @@ This module is staged, not deployed. The existing Cloudflare production Worker k
 6. Only after successful staging integration tests, apply the additive migration and deploy the integrated Worker, then publish the frontend. The preview branch is not the live site.
 
 Current local regression test passed. The test adapter is not Cloudflare D1; real integration testing remains required.
+
+## Trainerverzeichnis (v11)
+
+Apply `database/trainer-directory-v11.sql` to staging, integrate the updated admin.js route and configure the Worker secret `TRAINER_DIRECTORY_PASSWORD` (choose a strong password; never store it in Git). The new independent trainer session cannot access existing admin/report endpoints. Existing admin login can create and edit contacts in the Trainerbereich; trainer login is read-only. Store only authorized contact information in D1, not static HTML or Git. Verify staging before production migration and deploy. No production setup or contact import performed.

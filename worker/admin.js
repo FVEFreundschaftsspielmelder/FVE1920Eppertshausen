@@ -39,6 +39,50 @@ async function session(request,env) {
   const row = await env.DB.prepare("SELECT token_hash FROM admin_sessions WHERE token_hash=? AND expires_at>?").bind(hash,Date.now()).first();
   return row ? hash : null;
 }
+async function trainerSession(request,env) {
+  const match=/^Bearer ([a-f0-9]{64})$/.exec(request.headers.get("Authorization")||"");
+  if(!match)return null;
+  const hash=await digest(match[1]);
+  const row=await env.DB.prepare("SELECT token_hash FROM trainer_directory_sessions WHERE token_hash=? AND expires_at>?").bind(hash,Date.now()).first();
+  return row?hash:null;
+}
+const directoryTeams=["Minikicker","G1","F1","E1","E2","D1","D2","C1","B1","A1","1A","1B","AH"];
+async function directoryRoute(request,env,origin,url){
+  if(!env.DB||!env.TRAINER_DIRECTORY_PASSWORD)return json({error:"Trainerportal noch nicht eingerichtet"},503,origin);
+  const path=url.pathname,method=request.method;
+  if(path==="/admin/trainer-directory/login"&&method==="POST"){
+    const ip=request.headers.get("CF-Connecting-IP");
+    if(!ip||!env.MAIL_RATE_LIMITER)return json({error:"Dienst nicht verfügbar"},503,origin);
+    if(!(await env.MAIL_RATE_LIMITER.limit({key:"trainer-directory-login:"+ip})).success)return json({error:"Bitte später erneut versuchen"},429,origin);
+    let data;try{data=await body(request);}catch{return json({error:"Ungültige Anfrage"},400,origin);}
+    const password=typeof data.password==="string"&&data.password.length<=1024?data.password:"";
+    if(!password||!constantEqual(await digest(password),await digest(env.TRAINER_DIRECTORY_PASSWORD)))return json({error:"Anmeldung fehlgeschlagen"},401,origin);
+    const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");
+    const expires=Date.now()+30*60*1000;
+    await env.DB.batch([env.DB.prepare("DELETE FROM trainer_directory_sessions WHERE expires_at<=?").bind(Date.now()),env.DB.prepare("INSERT INTO trainer_directory_sessions(token_hash,expires_at) VALUES (?,?)").bind(await digest(token),expires)]);
+    return json({token,expires},200,origin);
+  }
+  const admin=env.ADMIN_PASSWORD?await session(request,env):null;
+  const trainer=admin?null:await trainerSession(request,env);
+  if(!admin&&!trainer)return json({error:"Anmeldung erforderlich"},401,origin);
+  if(path==="/admin/trainer-directory/logout"&&method==="POST"){
+    await env.DB.prepare(admin?"DELETE FROM admin_sessions WHERE token_hash=?":"DELETE FROM trainer_directory_sessions WHERE token_hash=?").bind(admin||trainer).run();return json({ok:true},200,origin);
+  }
+  if(path==="/admin/trainer-directory"&&method==="GET"){
+    const {results}=await env.DB.prepare("SELECT id,team,name,role,phone,email FROM trainer_directory_contacts ORDER BY team,role,name").all();
+    return json({contacts:results,canEdit:!!admin},200,origin);
+  }
+  if(path==="/admin/trainer-directory"&&method==="POST"){
+    if(!admin)return json({error:"Keine Berechtigung"},403,origin);
+    let data;try{data=await body(request);}catch{return json({error:"Ungültige Anfrage"},400,origin);}
+    const {team,name,role,phone,email,id}=data;
+    if(!directoryTeams.includes(team)||typeof name!=="string"||!name.trim()||name.length>120||!["Trainer","Co-Trainer","Ansprechpartner"].includes(role)||typeof phone!=="string"||phone.length>40||(phone&&!/^[+0-9 ()/.-]+$/.test(phone))||typeof email!=="string"||email.length>254||(email&&!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email))||(id!==undefined&&!/^[a-f0-9-]{36}$/.test(id)))return json({error:"Ungültige Kontaktdaten"},400,origin);
+    if(id){const result=await env.DB.prepare("UPDATE trainer_directory_contacts SET team=?,name=?,role=?,phone=?,email=? WHERE id=?").bind(team,name.trim(),role,phone.trim(),email.trim(),id).run();if(result.meta.changes!==1)return json({error:"Kontakt nicht gefunden"},404,origin);}
+    else await env.DB.prepare("INSERT INTO trainer_directory_contacts(id,team,name,role,phone,email) VALUES (?,?,?,?,?,?)").bind(crypto.randomUUID(),team,name.trim(),role,phone.trim(),email.trim()).run();
+    return json({ok:true},200,origin);
+  }
+  return json({error:"Nicht gefunden"},404,origin);
+}
 function filters(url) {
   const p = url.searchParams, where = [], values = [];
   if (p.get("view")==="trash") where.push("deleted_at IS NOT NULL");
@@ -61,6 +105,7 @@ function csvCell(value) {
 }
 async function route(request,env,origin,url) {
   const path = url.pathname, method = request.method;
+  if(path==="/admin/trainer-directory"||path.startsWith("/admin/trainer-directory/"))return directoryRoute(request,env,origin,url);
   if(path==="/admin/login" && method==="POST") {
     const ip = request.headers.get("CF-Connecting-IP");
     if(!ip || !env.MAIL_RATE_LIMITER || !env.ADMIN_PASSWORD || !env.DB) return json({error:"Dienst nicht verfügbar"},503,origin);

@@ -16,8 +16,22 @@
         "A",
         "B",
         "C",
-        "SENIOR"
+        "SENIOR",
+        "D"
       ]
+    },
+    {
+      "id": "kunstrasen-d9",
+      "label": "Kunstrasen – D-Jugend 16er zu 16er",
+      "units": [
+        "kunstrasen-haelfte-1",
+        "kunstrasen-haelfte-2"
+      ],
+      "enabled": true,
+      "recommendedFor": [
+        "D"
+      ],
+      "note": "Seitliche Begrenzung eingerückt, dennoch werden beide Hälften belegt."
     },
     {
       "id": "kunstrasen-h1",
@@ -27,7 +41,6 @@
       ],
       "enabled": true,
       "recommendedFor": [
-        "D",
         "E"
       ]
     },
@@ -39,7 +52,6 @@
       ],
       "enabled": true,
       "recommendedFor": [
-        "D",
         "E"
       ]
     },
@@ -119,9 +131,26 @@
   },
   "locationAliases": {},
   "pending": [
-    "Bestätigen, ob die zwei Handballfelder unabhängig vom Großfeld liegen.",
     "Bestätigen der tatsächlichen Platzhälften und Wechselpuffer.",
     "F-/G-Spielzeiten je Spielform hinterlegen.",
     "Zuordnung der offiziellen Spielstättenbezeichnungen zum jeweiligen Platz prüfen."
+  ],
+  "resourceRules": [
+    {
+      "profile": "D",
+      "competitionTypes": [
+        "league"
+      ],
+      "allowedResourceIds": [
+        "kunstrasen-d9",
+        "kunstrasen-gross",
+        "rasen-gross"
+      ],
+      "reason": "D-Jugend-Ligaspiel benötigt das Feld von 16er zu 16er und belegt beide Kunstrasenhälften."
+    }
+  ],
+  "confirmedFacts": [
+    "Die beiden Handballfelder sind unabhängig vom Großfeld und gleichzeitig nutzbar.",
+    "D-Jugend-Ligaspiele finden auf dem verkürzten Großfeld von 16er zu 16er statt; die Seitenlinie wird eingerückt."
   ]
 }

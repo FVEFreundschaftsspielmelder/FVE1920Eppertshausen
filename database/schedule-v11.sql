@@ -14,6 +14,7 @@ CREATE TABLE IF NOT EXISTS schedule_events (
   opponent TEXT NOT NULL,
   match_date TEXT NOT NULL,
   match_time TEXT NOT NULL,
+  competition_type TEXT NOT NULL DEFAULT 'unknown' CHECK(competition_type IN ('league','cup','friendly','tournament','other','unknown')),
   home INTEGER NOT NULL CHECK(home IN (0,1)),
   venue TEXT,
   resource_id TEXT,

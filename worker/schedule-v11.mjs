@@ -40,7 +40,13 @@ export function durationFor(match,settings){
   if(!p||!int(p.play,1,600)||!int(p.break,0,120)||!int(p.before,0,180)||!int(p.after,0,180))return null;
   return {...p,total:p.play+p.break+p.before+p.after};
 }
+function invalidResourceReason(match,settings){
+  const key=match.profile||profileKey(match.team);
+  const rule=settings.resourceRules?.find(r=>r.profile===key&&r.competitionTypes.includes(match.competitionType));
+  return rule&&!rule.allowedResourceIds.includes(match.resourceId)?rule.reason:null;
+}
 function interval(match,settings){
+  if(invalidResourceReason(match,settings))return null;
   const duration=durationFor(match,settings),kickoff=wallMinute(match.date,match.time);
   const resource=settings.resources?.find(r=>r.id===match.resourceId);
   if(!duration||kickoff===null||!resource||!Array.isArray(resource.units)||!resource.units.length)return null;
@@ -55,6 +61,8 @@ export function checkOccupancy(candidate,matches,settings){
   if(candidate.home!==true)return {state:'away',conflicts:[],unresolved:[]};
   const selectedResource=settings.resources?.find(r=>r.id===candidate.resourceId);
   if(selectedResource?.enabled===false)return {state:'unavailable',reason:'Dieser Platz ist nicht freigegeben',conflicts:[],unresolved:[]};
+  const mismatch=invalidResourceReason(candidate,settings);
+  if(mismatch)return {state:'unavailable',reason:mismatch,conflicts:[],unresolved:[]};
   const candidateSlot=interval(candidate,settings);
   if(!candidateSlot)return {state:'incomplete',reason:'Spielzeit oder Platz nicht konfiguriert',conflicts:[],unresolved:[]};
   const relevant=matches.filter(m=>effective(m)&&(!candidate.id||m.id!==candidate.id)&&(!candidate.officialId||m.officialId!==candidate.officialId));

@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "checkEnabled": false,
+  "timezone": "Europe/Berlin",
+  "sourceUrl": "https://www.fussball.de/verein/fv-eppertshausen-hessen/-/id/00ES8GN9V8000037VV0AG08LVUPGND5I#!/",
+  "resources": [
+    {
+      "id": "kunstrasen-gross",
+      "label": "Kunstrasen – Großfeld",
+      "units": [
+        "kunstrasen-haelfte-1",
+        "kunstrasen-haelfte-2"
+      ],
+      "enabled": true,
+      "recommendedFor": [
+        "A",
+        "B",
+        "C",
+        "SENIOR"
+      ]
+    },
+    {
+      "id": "kunstrasen-h1",
+      "label": "Kunstrasen – Hälfte 1",
+      "units": [
+        "kunstrasen-haelfte-1"
+      ],
+      "enabled": true,
+      "recommendedFor": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "kunstrasen-h2",
+      "label": "Kunstrasen – Hälfte 2",
+      "units": [
+        "kunstrasen-haelfte-2"
+      ],
+      "enabled": true,
+      "recommendedFor": [
+        "D",
+        "E"
+      ]
+    },
+    {
+      "id": "kleinfeld-1",
+      "label": "Kleinfeld 1 (Handballfeld)",
+      "units": [
+        "kleinfeld-1"
+      ],
+      "enabled": true,
+      "recommendedFor": [
+        "G",
+        "F"
+      ]
+    },
+    {
+      "id": "kleinfeld-2",
+      "label": "Kleinfeld 2 (Handballfeld)",
+      "units": [
+        "kleinfeld-2"
+      ],
+      "enabled": true,
+      "recommendedFor": [
+        "G",
+        "F"
+      ]
+    },
+    {
+      "id": "rasen-gross",
+      "label": "Rasenplatz (nicht beleuchtet/markiert)",
+      "units": [
+        "rasen"
+      ],
+      "enabled": false,
+      "availabilityNote": "Manuell freigeben, insbesondere im Winter grundsätzlich nicht einplanen."
+    }
+  ],
+  "profiles": {
+    "A": {
+      "play": 90,
+      "break": 10,
+      "before": 0,
+      "after": 15
+    },
+    "B": {
+      "play": 80,
+      "break": 10,
+      "before": 0,
+      "after": 15
+    },
+    "C": {
+      "play": 70,
+      "break": 10,
+      "before": 0,
+      "after": 15
+    },
+    "D": {
+      "play": 60,
+      "break": 10,
+      "before": 0,
+      "after": 15
+    },
+    "E": {
+      "play": 50,
+      "break": 10,
+      "before": 0,
+      "after": 15
+    },
+    "F": null,
+    "G": null,
+    "SENIOR": {
+      "play": 90,
+      "break": 15,
+      "before": 0,
+      "after": 15
+    }
+  },
+  "locationAliases": {},
+  "pending": [
+    "Bestätigen, ob die zwei Handballfelder unabhängig vom Großfeld liegen.",
+    "Bestätigen der tatsächlichen Platzhälften und Wechselpuffer.",
+    "F-/G-Spielzeiten je Spielform hinterlegen.",
+    "Zuordnung der offiziellen Spielstättenbezeichnungen zum jeweiligen Platz prüfen."
+  ]
+}

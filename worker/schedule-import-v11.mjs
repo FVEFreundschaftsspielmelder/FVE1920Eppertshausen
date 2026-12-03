@@ -39,9 +39,11 @@ export function previewImport(parsed,mapping,settings){
     if(row.length!==parsed.headers.length||!id||id.length>120||seen.has(id)||wallMinute(date,time)===null||!get('team')||!get('opponent')||home===null){errors.push({row:i+2,message:'Fehlende, doppelte oder nicht eindeutig zuordenbare Spieldaten'});continue;}
     seen.add(id);
     const venue=get('venue'),resourceId=settings.locationAliases?.[venue]||null;
+    const rawCompetition=get('competition').toLowerCase();
+    const competitionType=/^(me|liga)$|meisterschaft|kreisliga|kreisklasse|gruppenliga|hessenliga|verbandsliga/.test(rawCompetition)?'league':/^(fs)$|freundschaft/.test(rawCompetition)?'friendly':/^(po)$|pokal/.test(rawCompetition)?'cup':/^(tu)$|turnier|festival/.test(rawCompetition)?'tournament':rawCompetition?'other':'unknown';
     const rawStatus=get('status').toLowerCase();
     const status=/abgesagt|ausgefallen|abgesetzt|annulliert|cancelled/.test(rawStatus)?'cancelled':/verlegt|postponed/.test(rawStatus)?'postponed':'scheduled';
-    games.push({officialId:id,source:'official-export',date,time,team:get('team'),opponent:get('opponent'),home,venue,resourceId,status});
+    games.push({officialId:id,source:'official-export',date,time,team:get('team'),opponent:get('opponent'),home,venue,resourceId,status,competitionType});
   }
   return {games,errors,unassigned:games.filter(m=>m.home&&!m.resourceId).length};
 }

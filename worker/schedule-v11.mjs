@@ -31,7 +31,7 @@ export function fromWall(minute){
 }
 function profileKey(team){
   if(/^[A-G](?:\d|[-\s]|$)/i.test(team||''))return team[0].toUpperCase();
-  if(/^(?:senior|herren|[123]\.\s*mannschaft)/i.test(team||''))return 'SENIOR';
+  if(/^(?:1[AB]$|AH$|alte herren|senior|herren|[123]\.\s*mannschaft)/i.test(team||''))return 'SENIOR';
   return null;
 }
 export function durationFor(match,settings){

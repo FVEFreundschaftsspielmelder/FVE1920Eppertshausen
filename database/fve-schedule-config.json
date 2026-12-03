@@ -146,11 +146,17 @@
         "kunstrasen-gross",
         "rasen-gross"
       ],
-      "reason": "D-Jugend-Ligaspiel benötigt das Feld von 16er zu 16er und belegt beide Kunstrasenhälften."
+      "reason": "D-Jugend-Ligaspiel benötigt das Feld von 16er zu 16er und belegt beide Kunstrasenhälften.",
+      "exceptionResourceIds": [
+        "kunstrasen-h1",
+        "kunstrasen-h2"
+      ],
+      "exceptionRequiresAdminApproval": true
     }
   ],
   "confirmedFacts": [
     "Die beiden Handballfelder sind unabhängig vom Großfeld und gleichzeitig nutzbar.",
-    "D-Jugend-Ligaspiele finden auf dem verkürzten Großfeld von 16er zu 16er statt; die Seitenlinie wird eingerückt."
+    "D-Jugend-Ligaspiele finden auf dem verkürzten Großfeld von 16er zu 16er statt; die Seitenlinie wird eingerückt.",
+    "D-Jugend kann im Notfall quer auf einer Kunstrasenhälfte spielen. Ausnahme nur nach ausdrücklicher Freigabe der Jugendleitung."
   ]
 }

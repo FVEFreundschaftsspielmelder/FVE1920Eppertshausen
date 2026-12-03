@@ -1,320 +1,58 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FVE MatchCenter 10.0</title><style>:root{--red:#a51d20;--gold:#d4af37;--bg:#f4f3f0}*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,Arial,sans-serif;background:var(--bg);color:#24252a}header{background:linear-gradient(125deg,#74101a,#b82424);color:white;padding:32px 20px;text-align:center;border-bottom:4px solid var(--gold)}header h1{font-size:clamp(24px,5vw,38px);margin:8px 0}header div{color:#f5d98a;font-size:13px}.card{background:white;padding:clamp(18px,4vw,36px);border-radius:24px;margin:24px auto;width:calc(100% - 32px);max-width:760px;box-shadow:0 12px 40px #35101912;border:1px solid #e8e3dc}.card h2{color:#861323;margin:0 0 24px;font-size:26px}.btn{padding:14px 20px;border:0;border-radius:12px;cursor:pointer;font:700 16px system-ui}.red,.green{background:#a51d20;color:white}.gold{background:var(--gold);color:#251b0c}.danger{background:#dc2626;color:white}input,select,textarea{width:100%;min-width:0;padding:13px;margin-top:6px;border:1px solid #d5d5d5;border-radius:12px;font:inherit;background:#fafafa;color:inherit}input:focus,select:focus,textarea:focus{outline:2px solid #a51d20;outline-offset:2px}label{font-weight:650;font-size:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.grid>div{min-width:0}.full{grid-column:1/-1}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:760px;margin:24px auto;padding:0 16px}.stat{background:white;padding:15px;border-radius:15px;text-align:center}.num{font-size:30px;font-weight:bold;color:#861323}.entry{border-top:1px solid #ddd;padding:10px 0;overflow-wrap:anywhere}#leiterInfo{background:#f7f1df;border-left:4px solid var(--gold);padding:14px;border-radius:8px}#trainer .green,#login .btn{width:100%}#login{max-width:440px}textarea{min-height:100px;resize:vertical}.section{font-size:17px;font-weight:800;color:#861323;border-bottom:1px solid #e8e3dc;padding-bottom:8px}.hint{font-size:13px;color:#666}button:disabled{opacity:.65;cursor:wait}@media(max-width:540px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}.card{margin:16px auto}header{padding:24px 12px}}.matchup{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.5fr);align-items:start;gap:14px;background:#faf6ed;border:1px solid #e8dcc0;padding:18px;border-radius:16px}.matchup>.full{grid-column:auto}.versus{font-weight:900;color:#a51d20;padding-top:34px}.matchup input{background:white}header p{margin:0 0 12px}.btn:hover{filter:brightness(.93)}@media(max-width:540px){.matchup{grid-template-columns:minmax(0,1fr);gap:8px}.versus{padding:0;text-align:center}} header{position:relative;overflow:hidden}header:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 42px,#ffffff08 43px 44px);pointer-events:none}header>*{position:relative}header .club{font-size:12px;letter-spacing:2.5px;font-weight:800;color:#f5d98a}header h1{letter-spacing:-1px}#login p{color:#62646b}#login input{margin-top:8px}#loginMsg{color:#a51d20;font-weight:600}.stat{border:1px solid #e8e3dc;border-top:3px solid #d4af37;box-shadow:0 6px 20px #3510190b}.stat:nth-child(2){border-top-color:#a51d20}.stat:nth-child(3){border-top-color:#18713b}.stat:nth-child(3) .num{color:#18713b}.entry{padding:16px 0}.btn{transition:filter .15s,transform .15s}.btn:active{transform:translateY(1px)}.intro{color:#62646b;margin:-12px 0 24px}.foot{text-align:center;padding:12px 20px 30px;color:#68666a;font-size:12px}.foot strong{color:#861323}.sendnote{text-align:center;color:#666;font-size:13px;margin:12px 0 0}.section{letter-spacing:.3px}.matchup label{display:block}@media(max-width:540px){.stat{padding:12px 5px;font-size:12px}.num{font-size:25px}input,select,textarea{font-size:16px}.card h2{font-size:23px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-/* Premium welcome experience – scoped to the login view */
-body:has(#login:not(.hidden)){min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 18% 0%,#fbf3e1 0,transparent 45%),linear-gradient(135deg,#f7f6f3,#eee9e2);padding:24px 0}
-body:has(#login:not(.hidden))>header{display:none}
-#login.welcome-card{max-width:970px;width:calc(100% - 40px);padding:0;display:grid;grid-template-columns:1.04fr 1fr;overflow:hidden;border-radius:26px;background:#fff;border:1px solid #e8dfd1;box-shadow:0 24px 80px #42151c21;margin:0 auto}
-.welcome-brand{position:relative;isolation:isolate;overflow:hidden;min-height:550px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 32px;text-align:center;color:#fff;background:radial-gradient(ellipse at 50% 33%,#c33a2b 0,transparent 55%),linear-gradient(145deg,#9a1820 0%,#710e17 58%,#36080e 100%);border-right:4px solid #d4af37}
-.welcome-brand::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(130deg,transparent 0 42px,#fff 43px 44px,transparent 45px 96px);opacity:.045}
-.welcome-brand::after{content:"";position:absolute;z-index:-1;width:490px;height:490px;border:1px solid #d4af3736;transform:rotate(38deg);bottom:-325px;left:-125px;border-radius:38px;box-shadow:0 0 0 18px #d4af370b,0 0 0 35px #d4af3708}
-.welcome-kicker{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:2px;color:#ffe1a0;white-space:nowrap}
-.welcome-kicker span{width:7px;height:7px;border-radius:50%;background:#dfb742;box-shadow:0 0 0 4px #dfb74226}
-.welcome-emblem{margin:28px 0 24px;filter:drop-shadow(0 14px 15px #26070e66)}
-.welcome-emblem img{display:block;width:146px;height:auto;max-width:100%}
-.welcome-title{font-size:clamp(29px,4vw,47px);font-weight:850;letter-spacing:-1.9px;line-height:1.03}
-.welcome-title span{color:#f2ce76}
-#login .welcome-tagline{font-size:17px;font-weight:600;line-height:1.55;color:#fffdf6;margin:17px 0 28px}
-.welcome-version{font-size:10px;letter-spacing:1.4px;font-weight:750;color:#f6dfa7;border-top:1px solid #f6dfa740;padding-top:16px}
-.welcome-version span{padding:0 6px}.welcome-version .welcome-credit{display:inline-block;font-size:9px;font-weight:500;letter-spacing:.5px;margin-top:6px;color:#f6dfa7}
-.welcome-form{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(28px,5vw,58px);min-width:0}
-.welcome-eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:850;color:#9c7423;margin-bottom:12px}
-#login .welcome-form h2{color:#471018;font-size:clamp(35px,4vw,46px);line-height:1.09;letter-spacing:-1.8px;font-weight:800;margin:0 0 14px}
-#login .welcome-description{color:#686368;font-size:15px;margin:0 0 26px;line-height:1.55}
-.welcome-form label{display:block;color:#422c30;font-size:13px;font-weight:750;margin:0 0 7px}
-#login .welcome-form input{margin:0 0 19px;background:#f8f6f4;border:1px solid #ded5ce;border-radius:10px;height:52px;padding:13px 15px;color:#252025}
-#login .welcome-form input:focus{outline:2px solid #c2943c;outline-offset:1px;background:#fff}
-#login .welcome-form .btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:15px 19px;color:white;background:linear-gradient(105deg,#7c111b,#ad2528);border-radius:11px;box-shadow:0 8px 18px #a51d2026;font-size:16px}
-#login .welcome-form .btn span{font-size:21px;line-height:1;color:#f4d47e}
-#loginMsg{margin:9px 0 0;min-height:22px;font-size:13px;color:#a51d20;font-weight:650}
-.welcome-security{display:flex;align-items:center;gap:8px;border-top:1px solid #eee6de;padding-top:17px;margin-top:8px;font-size:12px;color:#716b68;font-weight:600}
-.welcome-dot{width:8px;height:8px;background:#aa8129;border-radius:50%}
-body:has(#login:not(.hidden)) .foot{padding:22px 16px 0;color:#706765;letter-spacing:.1px}
-@media(max-width:680px){
-  body:has(#login:not(.hidden)){padding:14px 0;justify-content:flex-start}
-  #login.welcome-card{grid-template-columns:1fr;width:calc(100% - 28px);border-radius:20px}
-  .welcome-brand{min-height:unset;padding:23px 20px 24px;border-right:0;border-bottom:3px solid #d4af37}
-  .welcome-kicker{font-size:9px;letter-spacing:1.5px}
-  .welcome-emblem{margin:15px 0 14px}
-  .welcome-emblem img{width:94px}
-  .welcome-title{font-size:34px;letter-spacing:-1.5px}
-  #login .welcome-tagline{font-size:13px;margin:9px 0 15px}
-  .welcome-tagline br{display:none}
-  .welcome-version{padding-top:10px;font-size:8px}
-  .welcome-form{padding:25px 24px 26px}
-  #login .welcome-form h2{font-size:32px;letter-spacing:-1.1px}
-  #login .welcome-form h2 br{display:none}
-  #login .welcome-description{font-size:14px;margin-bottom:20px}
-  #login .welcome-form input{margin-bottom:15px}
-}
-@media(max-width:360px){.welcome-form{padding:23px 18px}.welcome-title{font-size:30px}}
-
-/* Consistent premium club identity throughout the authenticated views */
-body:has(#login.hidden){min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#fbf3e1 0,transparent 45%),linear-gradient(145deg,#f7f6f3,#eee9e2);position:relative;isolation:isolate}
-body:has(#login.hidden)::before{content:"";position:fixed;z-index:-1;right:-5vw;bottom:-13vh;width:min(64vw,720px);height:min(78vh,850px);background:url(assets/fve-crest.svg) center/contain no-repeat;opacity:.042;pointer-events:none}
-.app-header{padding:27px 24px;text-align:left;background:radial-gradient(ellipse at 20% 5%,#b22a29 0,transparent 60%),linear-gradient(130deg,#8e1720,#651018 68%,#35070e);border-bottom:4px solid #d4af37;isolation:isolate;box-shadow:0 10px 24px #42151c12}
-.app-header::before{background:repeating-linear-gradient(130deg,transparent 0 42px,#ffffff0b 43px 44px,transparent 45px 96px)}
-.app-header::after{content:"";position:absolute;z-index:-1;right:4%;top:-90px;width:260px;height:316px;background:url(assets/fve-crest.svg) center/contain no-repeat;opacity:.095;transform:rotate(-9deg);pointer-events:none}
-.app-header-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.app-identity{display:flex;align-items:center;gap:21px;min-width:0}
-.app-identity img{width:63px;height:auto;display:block;filter:drop-shadow(0 6px 8px #2b050b55);flex:none}
-.app-header .club{font-size:10px;font-weight:850;letter-spacing:1.75px;color:#ffe1a0}
-.app-header h1{color:#fff;font-size:clamp(28px,4vw,43px);line-height:1.05;font-weight:850;letter-spacing:-1.6px;margin:5px 0 6px}
-.app-header h1 span{color:#f2ce76}
-.app-header p{margin:0;color:#fff4e8;font-size:12px}
-.app-header-meta{text-align:right;font-size:13px;font-weight:650;color:#fff6e9;white-space:nowrap}
-.app-header-meta small{display:block;color:#f5d98a;font-size:10px;margin-top:8px;font-weight:500;letter-spacing:.4px}
-#trainer .card,#admin .card{background:#fff;border:1px solid #e8dfd1;border-top:4px solid #d4af37;border-radius:22px;padding:clamp(22px,4.2vw,40px);margin:28px auto;box-shadow:0 18px 48px #42151c15}
-#trainer>.card{max-width:870px}
-#trainer .card h2,#admin .card h2{color:#471018;font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.9px;margin:0 0 11px;font-weight:850}
-#trainer .intro,#admin .intro{color:#6b6468;font-size:15px;line-height:1.55;margin:0 0 27px}
-.app-eyebrow{font-size:10px;font-weight:850;letter-spacing:1.6px;color:#9c7423;margin:0 0 9px}
-#trainer .grid{gap:20px}
-#trainer .section{display:flex;align-items:center;gap:11px;padding:0 0 11px;border-bottom:1px solid #e9e1d7;color:#471018;font-size:17px;font-weight:800;letter-spacing:0}
-#trainer .section span{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;color:#7a1520;background:#f8eed8;border:1px solid #e8d7af;border-radius:9px;font-size:12px;font-weight:850}
-#trainer .matchup{background:linear-gradient(135deg,#fcf8f0,#f6f1e7);border:1px solid #e4d6b7;border-radius:17px;align-items:center;padding:20px 19px;gap:15px}
-#trainer .versus{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#7c111b;color:#f7d581;border:2px solid #d4af37;padding:0;margin-top:18px;font-size:13px;font-weight:850;box-shadow:0 5px 10px #42151c1f}
-#trainer label,#admin label{color:#483337;font-size:13px;letter-spacing:.05px;font-weight:750}
-#trainer input,#trainer select,#trainer textarea,#admin input,#admin select,#admin textarea{background:#f8f6f4;border:1px solid #ded5ce;border-radius:10px;padding:13px 15px;min-height:50px;color:#252025}
-#trainer input:focus,#trainer select:focus,#trainer textarea:focus,#admin input:focus,#admin select:focus,#admin textarea:focus{outline:2px solid #c2943c;outline-offset:1px;background:white}
-#trainer .hint{font-size:12px;color:#806b5b;margin-top:7px}
-#trainer #leiterInfo{background:#faf5e8;border-left:4px solid #d4af37;border-radius:9px;padding:15px;color:#5a4136;font-size:14px}
-#trainer .btn,#admin .btn{min-height:47px;font-size:14px;border-radius:10px;padding:12px 17px;font-weight:750;transition:filter .15s,transform .15s}
-#trainer .btn.green,#admin .btn.red{background:linear-gradient(105deg,#7c111b,#ad2528);color:#fff;box-shadow:0 6px 15px #a51d2023}
-#trainer .btn.green{min-height:55px;font-size:16px}
-#admin .btn.gold{background:#f3e6c6;color:#604721;border:1px solid #dec998}
-#admin .btn.danger{background:#fff1ed;color:#9b2428;border:1px solid #eac5c0}
-#trainer .sendnote{font-size:12px;color:#81746c;margin:12px 0 0}
-.dashboard-title{max-width:1080px;width:calc(100% - 32px);margin:32px auto 16px}
-.dashboard-title h2{font-size:clamp(25px,4vw,35px);line-height:1.15;letter-spacing:-.9px;color:#471018;font-weight:850;margin:0 0 6px}
-.dashboard-title p{color:#706669;margin:0;font-size:15px}
-#admin>.stats{width:calc(100% - 32px);max-width:1080px;margin:18px auto 0;padding:0;gap:14px}
-#admin .stat{min-height:105px;background:#fff;border:1px solid #e8dfd1;border-top:4px solid #d4af37;border-radius:15px;text-align:left;padding:14px 20px;box-shadow:0 8px 23px #42151c11;color:#75686a;font-size:12px;font-weight:750}
-#admin .stat:nth-child(2){border-top-color:#a51d20}
-#admin .stat:nth-child(3){border-top-color:#35764a}
-#admin .stat .num{font-size:35px;font-weight:850;line-height:1.25;color:#471018}
-#admin .stat:nth-child(2) .num{color:#a51d20}
-#admin .stat:nth-child(3) .num{color:#35764a}
-#admin .card{max-width:1080px}
-.dashboard-filters{background:#faf7f1;border:1px solid #e8dfd1;padding:20px;border-radius:15px;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
-.dashboard-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.dashboard-actions #logoutAdmin{margin-left:auto;background:#fff;color:#6b5354;border:1px solid #ded5ce}
-#adminMsg{font-size:13px;color:#a51d20;font-weight:650;margin:14px 0;min-height:0}
-#teamStats{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0;background:#f9f6f0;border:1px solid #e8dfd1;border-radius:14px;padding:16px}
-#teamStats:empty{display:none}
-#teamStats h3{flex-basis:100%;margin:0 0 4px;color:#471018;font-size:16px}
-#teamStats p{margin:0;background:#fff;border:1px solid #e5d7ba;color:#66523b;padding:7px 10px;border-radius:8px;font-size:12px;font-weight:700}
-#list{display:grid;gap:16px}
-#list>.entry{background:#fff;border:1px solid #e8dfd1;border-left:4px solid #d4af37;padding:20px;border-radius:15px;box-shadow:0 8px 22px #42151c0b}
-#list>.entry h3{font-size:21px;line-height:1.25;color:#761520;letter-spacing:-.35px;margin:0 0 9px}
-#list>.entry p{margin:5px 0;font-size:13px;color:#665e62;line-height:1.5}
-#list>.entry label{display:block;margin:14px 0 8px}
-#list>.entry textarea{min-height:76px}
-#list>.entry button{margin:7px 7px 0 0}
-#list>.entry>div:last-child:not(:empty){margin-top:12px;border-top:1px solid #e9e1d7;padding-top:10px}
-.dashboard-pagination{display:flex;align-items:center;justify-content:center;gap:13px;margin:22px 0 0}
-#pageInfo{font-size:13px;color:#716569;font-weight:650}
-body:has(#login.hidden) .foot{color:#766a66;padding:6px 16px 30px}
-@media(max-width:780px){.dashboard-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:540px){
-  .app-header{padding:17px 17px}
-  .app-identity{gap:12px}
-  .app-identity img{width:47px}
-  .app-header .club{font-size:8px;letter-spacing:.9px}
-  .app-header h1{font-size:26px;letter-spacing:-.9px;margin:5px 0}
-  .app-header p{font-size:10px}
-  .app-header-meta{display:none}
-  .app-header::after{right:-55px;top:-75px;opacity:.075}
-  #trainer .card,#admin .card{margin:16px auto;width:calc(100% - 24px);padding:19px;border-radius:17px}
-  #trainer .grid{gap:16px}
-  #trainer .matchup{padding:16px;gap:9px}
-  #trainer .versus{margin:0 auto;width:34px;height:34px;font-size:11px}
-  #trainer input,#trainer select,#trainer textarea,#admin input,#admin select,#admin textarea{font-size:16px}
-  .dashboard-title{width:calc(100% - 24px);margin:24px auto 10px}
-  #admin>.stats{width:calc(100% - 24px);gap:8px;margin:14px auto 0}
-  #admin .stat{min-height:84px;padding:10px 9px;font-size:10px}
-  #admin .stat .num{font-size:28px}
-  .dashboard-filters{gap:12px;padding:13px}
-  .dashboard-actions{gap:8px}
-  .dashboard-actions #logoutAdmin{margin:0}
-  #admin .btn{font-size:13px;padding:10px 13px}
-  #list>.entry{padding:15px}
-  #list>.entry h3{font-size:19px}
-  #teamStats{padding:12px}
-}
-@media(prefers-reduced-motion:reduce){#trainer .btn,#admin .btn{transition:none}}
-
-.app-install[hidden],.install-help[hidden]{display:none!important}
-.app-install{border-top:1px solid #eee6de;padding-top:15px;margin-top:16px}
-.app-install-button{display:flex;align-items:center;text-align:left;gap:11px;width:100%;border:1px solid #e8dfd1;background:#faf7f0;color:#471018;border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}
-.app-install-button img{width:34px;height:34px;border-radius:8px;flex:none}
-.app-install-button strong{display:block;font-size:12px;font-weight:800;line-height:1.35}
-.app-install-button small{display:block;font-size:10px;color:#81746c;margin-top:3px}
-.app-install-button .install-arrow{font-size:21px;color:#9c7423;margin-left:auto}
-.install-help{font-size:12px;line-height:1.5;color:#6b5354;padding:11px 1px 0}
-.app-install-button:focus-visible{outline:2px solid #c2943c;outline-offset:2px}
-@media(display-mode:standalone){.app-install{display:none!important}}
-</style><meta name="theme-color" content="#7c111b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="FVE MatchCenter"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png"></head><body><header class="app-header"><div class="app-header-inner"><div class="app-identity"><img src="assets/fve-crest.svg" alt="FVE Vereinswappen" width="66" height="80"><div><div class="club">FV 1920 EPPERTSHAUSEN E.V.</div><h1>FVE <span>MatchCenter</span></h1><p>Freundschaftsspiel-Melder · Version 10.0</p></div></div><div class="app-header-meta"><span>Ein Verein. Ein Team. Ein FVE.</span><small>© Markus Beier</small></div></div></header><main id="login" class="card welcome-card" aria-label="FVE MatchCenter Anmeldung">
-  <section class="welcome-brand" aria-label="FV 1920 Eppertshausen">
-    <div class="welcome-kicker"><span></span> FV 1920 EPPERTSHAUSEN E.V.</div>
-    <div class="welcome-emblem"><img src="assets/fve-crest.svg" alt="Originales Vereinswappen des FV 1920 Eppertshausen" width="146" height="177"></div>
-    <div class="welcome-title">FVE <span>MatchCenter</span></div>
-    <p class="welcome-tagline">Ein Verein. Ein Team.<br>Ein FVE.</p>
-    <div class="welcome-version">FREUNDSCHAFTSSPIEL-MELDER <span>·</span> 10.0<br><span class="welcome-credit">© Markus Beier</span></div>
-  </section>
-  <section class="welcome-form">
-    <div class="welcome-eyebrow">OFFIZIELLER VEREINSBEREICH</div>
-    <h2>Willkommen<br>beim FVE.</h2>
-    <p class="welcome-description">Dein digitaler Zugang zur Spielmeldung und Jugendleitung.</p>
-    <form method="post" onsubmit="event.preventDefault();loginUser()">
-      <label for="user">Benutzername</label>
-      <input id="user" placeholder="Benutzername eingeben" autocomplete="username" required>
-      <label for="pass">Passwort</label>
-      <input id="pass" type="password" placeholder="Passwort eingeben" autocomplete="current-password" required>
-      <button class="btn red" type="submit">Anmelden <span aria-hidden="true">→</span></button>
-      <p id="loginMsg" role="status" aria-live="polite"></p>
-    </form>
-    <div class="welcome-security"><span class="welcome-dot"></span> Geschützter Vereinszugang</div><div class="app-install" id="appInstall" hidden><button type="button" class="app-install-button" id="installApp" aria-expanded="false" aria-controls="installHelp"><img src="assets/app-icon-192.png" alt="" width="34" height="34"><span><strong>FVE MatchCenter installieren</strong><small>Direkt auf deinem Smartphone</small></span><span class="install-arrow" aria-hidden="true">↓</span></button><div id="installHelp" class="install-help" hidden role="status"></div></div>
-  </section>
-</main><div id="trainer" class="hidden"><div class="card"><div class="app-eyebrow">TRAINERBEREICH · NEUE MELDUNG</div><h2>Neues Freundschaftsspiel</h2><p class="intro">Dein nächstes Spiel beginnt hier. Erfasse die Spieldaten und informiere die Jugendleitung.</p><div class="grid"><div class="full section"><span>01</span> Spielinformationen</div><div class="full matchup"><div><label>Mannschaft</label><select id="team" onchange="updateLeader()"><option>A1</option><option>B1</option><option>C1</option><option>D1</option><option>D2</option><option>E1</option><option>E2</option><option>F1</option><option>G1</option></select></div><span class="versus">VS</span><div class="full"><label for="opponent">Gegnermannschaft *</label><input id="opponent" required maxlength="200" placeholder="Name des gegnerischen Vereins"><div class="hint">Pflichtfeld – bitte den Gegner eintragen.</div></div></div><div class="full section"><span>02</span> Termin &amp; Spielort</div><div><label for="date">Datum *</label><input id="date" type="date" required oninput="this.setCustomValidity('')"></div><div><label for="time">Uhrzeit *</label><input id="time" type="time" required oninput="this.setCustomValidity('')"></div><div><label>Spielort</label><input id="venue" value="Sportzentrum Eppertshausen"></div><div class="full"><div id="leiterInfo"><b>Zuständiger Klassenleiter:</b> -</div></div><div><label>Spieltyp</label><select id="type"><option>Heimspiel</option><option>Auswärtsspiel</option></select></div><div><label>Spieleranzahl</label><input id="players" type="number"></div><div class="full section"><span>03</span> Weitere Informationen</div><div class="full"><label for="note">Bemerkung (optional)</label><textarea id="note" placeholder="Weitere Hinweise zum Spiel"></textarea></div><div class="full"><button class="btn green" onclick="saveReport()">Freundschaftsspiel melden</button><p class="sendnote">Die Jugendleitung erhält deine Meldung automatisch.</p></div></div></div></div><div id="admin" class="hidden"><div class="dashboard-title"><div class="app-eyebrow">JUGENDLEITUNG · MATCHCENTER</div><h2>Alle Spielmeldungen im Blick.</h2><p>Deine zentrale Übersicht für den Jugendfußball.</p></div><div class="stats"><div class="stat"><div id="total" class="num">0</div>Gesamt</div><div class="stat"><div id="open" class="num">0</div>Offen</div><div class="stat"><div id="done" class="num">0</div>Bestätigt</div></div><div class="card dashboard-card"><div class="app-eyebrow">SPIELVERWALTUNG</div><h2>Jugendleiter-Dashboard</h2><p class="intro">Zentrale Spielmeldungen · FVE MatchCenter</p><div class="grid dashboard-filters"><div><label>Spieljahr</label><input id="filterYear" type="number" min="2000" max="2100" placeholder="Alle Jahre"></div><div><label>Mannschaft</label><select id="filterTeam"><option value="">Alle Mannschaften</option><option>A1</option><option>B1</option><option>C1</option><option>D1</option><option>D2</option><option>E1</option><option>E2</option><option>F1</option><option>G1</option></select></div><div><label>Status</label><select id="filterStatus"><option value="">Alle Status</option><option value="open">Offen</option><option value="forwarded">Weitergeleitet</option><option value="confirmed">Bestätigt</option><option value="cancelled">Abgesagt</option></select></div><div><label>Bereich</label><select id="filterView"><option value="active">Aktiv</option><option value="archive">Archiv</option><option value="trash">Papierkorb</option></select></div><div class="full"><label>Suche</label><input id="filterSearch" placeholder="Gegner, Mannschaft oder Meldungsnummer"></div><div class="full dashboard-actions"><button class="btn red" id="applyFilters">Anzeigen</button> <button class="btn gold" id="exportCsv">Excel-Export</button> <button class="btn gold" id="logoutAdmin">Abmelden</button></div></div><p id="adminMsg" role="status"></p><div id="teamStats"></div><div id="list"></div><div class="dashboard-pagination"><button class="btn gold" id="previousPage">Zurück</button> <span id="pageInfo"></span> <button class="btn gold" id="nextPage">Weiter</button></div></div></div><footer class="foot"><strong>FVE MatchCenter</strong> · Gemeinsam für unseren Jugendfußball</footer><script>const leaders={'A1':'Peter Lotz','B1':'Peter Lotz','C1':'Frank Weber','D1':'Robert Baviera','D2':'Robert Baviera','E1':'Manfred Speck','E2':'Manfred Speck','F1':'Jochen Becker','G1':'Jochen Becker'};function updateLeader(){leiterInfo.innerHTML='<b>Zuständiger Klassenleiter:</b> '+(leaders[team.value]||'-');}
-async function saveReport(){
-    const opponentInput = document.getElementById("opponent");
-    opponentInput.value = opponentInput.value.trim();
-    if (!opponentInput.reportValidity()) { opponentInput.focus(); return; }
-    for (const id of ["date", "time"]) {
-        const field = document.getElementById(id);
-        field.setCustomValidity(field.value ? "" : "Füllen Sie dieses Feld bitte aus");
-        if (!field.reportValidity()) { field.focus(); return; }
-    }
-
-    const submitButton = document.querySelector('#trainer button[onclick="saveReport()"]');
-    if (submitButton?.disabled) return;
-    const getValue = id => document.getElementById(id).value;
-    const teamValue = getValue('team');
-    const fields = {
-        "Mannschaft": teamValue,
-        "Klassenleiter": leaders[teamValue] || '-',
-        "Datum": getValue('date'),
-        "Uhrzeit": getValue('time'),
-        "Spielort": getValue('venue'),
-        "Gastmannschaft": getValue('opponent'),
-        "Spieltyp": getValue('type'),
-        "Spieleranzahl": getValue('players'),
-        "Bemerkung": getValue('note')
-    };
-    const previousLabel = submitButton?.textContent;
-    if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.textContent = 'Wird gesendet …';
-    }
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 25000);
-    try {
-        const response = await fetch('https://fve-spielmeldungen.ctsksyhdrh.workers.dev/meldung', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(fields),
-            signal: controller.signal
-        });
-        if (response.status === 204) {
-            window.location.assign('danke.html');
-            return;
-        }
-        if (response.status === 429) {
-            alert('Zu viele Meldungen in kurzer Zeit. Bitte warte mindestens eine Minute und versuche es erneut.');
-        } else {
-            alert('Der E-Mail-Versand wurde nicht bestätigt. Deine Eingaben bleiben erhalten. Bitte kläre den Empfang mit der Jugendleitung vor einem erneuten Versuch.');
-        }
-    } catch (error) {
-        alert('Der E-Mail-Versand wurde nicht bestätigt. Deine Eingaben bleiben erhalten. Bitte prüfe die Verbindung und kläre den Empfang vor einem erneuten Versuch.');
-    } finally {
-        clearTimeout(timeout);
-        if (submitButton) {
-            submitButton.disabled = false;
-            submitButton.textContent = previousLabel;
-        }
-    }
-}
-const API="https://fve-spielmeldungen.ctsksyhdrh.workers.dev";
-let adminToken="", page=1, totalRows=0, generation=0;
-const el=id=>document.getElementById(id);
-const statusLabels={open:"Offen",forwarded:"Weitergeleitet",confirmed:"Bestätigt",cancelled:"Abgesagt"};
-async function api(path,options={}) {
-  const headers={...(options.body ? {"Content-Type":"application/json"} : {}),...(adminToken ? {Authorization:"Bearer "+adminToken} : {})};
-  const response=await fetch(API+path,{...options,headers,cache:"no-store"});
-  if(response.status===401 && adminToken){adminToken="";showLogin();throw new Error("Sitzung abgelaufen. Bitte erneut anmelden.");}
-  if(!response.ok){let detail;try{detail=(await response.json()).error;}catch{}throw new Error(detail||"Dienst nicht verfügbar");}
-  return response;
-}
-function showLogin(){generation++;adminToken="";el("admin").classList.add("hidden");el("trainer").classList.add("hidden");el("login").classList.remove("hidden");el("list").replaceChildren();el("teamStats").replaceChildren();el("pass").value="";}
-async function loginUser(){
-  const u=el("user").value.trim(),password=el("pass").value;
-  el("loginMsg").textContent="";
-  const button=el("login").querySelector("button");
-  if(button.disabled)return;button.disabled=true;
-  try {
-    if(u==="Jugendleiter"){
-      const response=await api("/admin/login",{method:"POST",body:JSON.stringify({password})});
-      const data=await response.json();adminToken=data.token;
-      el("login").classList.add("hidden");el("admin").classList.remove("hidden");page=1;await render();
-    }else if(u==="FVETrainer"){
-      const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(password));
-      const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
-      if(hash!=="f84aa0002b06bc2fc9cb08501047c0ae81b846cb20a683698c7672fc35993ce6")throw new Error("Login fehlgeschlagen");
-      el("login").classList.add("hidden");el("trainer").classList.remove("hidden");updateLeader();
-    }else throw new Error("Login fehlgeschlagen");
-  }catch(error){el("loginMsg").textContent=error.message;}finally{el("pass").value="";button.disabled=false;}
-}
-function params(){const p=new URLSearchParams();for(const [key,id] of [["year","filterYear"],["team","filterTeam"],["status","filterStatus"],["view","filterView"],["q","filterSearch"]]){const value=el(id).value.trim();if(value)p.set(key,value);}return p;}
-function node(tag,text){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;}
-function button(text,handler,kind="gold"){const b=node("button",text);b.className="btn "+kind;b.addEventListener("click",handler);return b;}
-function formatDate(value){if(!value)return "–";const d=new Date(value);return Number.isNaN(d.getTime())?value:d.toLocaleString("de-DE");}
-async function patch(report,data){el("adminMsg").textContent="Speichert …";try{await api("/admin/reports/"+encodeURIComponent(report.id),{method:"PATCH",body:JSON.stringify({...data,updated_at:report.updated_at})});await render();}catch(e){el("adminMsg").textContent=e.message;}}
-function reportCard(report){
- const card=node("article");card.className="entry";
- card.append(node("h3",report.team+" · "+report.opponent),node("p",report.match_date+" · "+report.match_time+" · "+report.venue),node("p",report.match_type+" | Spieler: "+(report.players??"–")+" | Klassenleiter: "+(report.class_leader||"–")),node("p","Meldungsnummer: "+report.id+" · Eingang: "+formatDate(report.created_at)),node("p","Bearbeitet: "+formatDate(report.updated_at)),node("p","Bemerkung: "+(report.remarks||"–")));
- const status=node("select");for(const [value,label] of Object.entries(statusLabels)){const option=node("option",label);option.value=value;status.append(option);}status.value=report.status;
- const notes=node("textarea");notes.value=report.internal_notes||"";notes.maxLength=4000;
- const statusLabel=node("label","Bearbeitungsstatus");statusLabel.append(status);const notesLabel=node("label","Interne Notizen");notesLabel.append(notes);card.append(statusLabel,notesLabel);
- if(report.deleted_at){status.disabled=true;notes.disabled=true;card.append(button("Wiederherstellen",()=>patch(report,{action:"restore"})));}
- else {card.append(button("Speichern",()=>patch(report,{status:status.value,notes:notes.value}),"red"),button(report.archived_at?"Aus Archiv holen":"Archivieren",()=>patch(report,{action:report.archived_at?"unarchive":"archive"})),button("In Papierkorb",()=>{if(confirm("Meldung in den Papierkorb verschieben?"))patch(report,{action:"trash"});},"danger"));}
- const history=node("div");card.append(button("Historie",async()=>{try{const data=await(await api("/admin/reports/"+encodeURIComponent(report.id)+"/history")).json();history.replaceChildren(...data.history.map(h=>node("p",formatDate(h.changed_at)+": "+(statusLabels[h.old_status]||"Eingang")+" → "+statusLabels[h.new_status])));}catch(e){history.textContent=e.message;}}),history);return card;
-}
-async function render(){
- const requestId=++generation;
- el("adminMsg").textContent="Lädt …";
- try {
-  const p=params(), listParams=new URLSearchParams(p);listParams.set("page",String(page));
-  const [records,stats]=await Promise.all([api("/admin/reports?"+listParams).then(r=>r.json()),api("/admin/statistics?"+p).then(r=>r.json())]);
-  if(requestId!==generation||!adminToken)return;
-  totalRows=records.total;
-  if(page>1&&!records.reports.length){page--;return render();}
-  el("total").textContent=records.total;el("open").textContent=stats.groups.filter(g=>g.status==="open").reduce((n,g)=>n+g.count,0);el("done").textContent=stats.groups.filter(g=>g.status==="confirmed").reduce((n,g)=>n+g.count,0);
-  el("teamStats").replaceChildren(node("h3","Jahres- und Mannschaftsstatistik"),...stats.groups.map(g=>node("p",g.year+" · "+g.team+" · "+statusLabels[g.status]+": "+g.count)));
-  el("list").replaceChildren(...records.reports.map(reportCard));if(!records.reports.length)el("list").append(node("p","Keine Spielmeldungen gefunden."));
-  el("pageInfo").textContent="Seite "+page+" / "+Math.max(1,Math.ceil(totalRows/50));el("previousPage").disabled=page===1;el("nextPage").disabled=page*50>=totalRows;el("adminMsg").textContent="";
- }catch(e){if(requestId===generation)el("adminMsg").textContent=e.message;}
-}
-el("applyFilters").onclick=()=>{page=1;render();};el("previousPage").onclick=()=>{if(page>1){page--;render();}};el("nextPage").onclick=()=>{if(page*50<totalRows){page++;render();}};
-el("logoutAdmin").onclick=async()=>{try{await api("/admin/logout",{method:"POST"});}catch{}showLogin();};
-el("exportCsv").onclick=async()=>{try{const response=await api("/admin/export?"+params());const url=URL.createObjectURL(await response.blob());const a=node("a");a.href=url;a.download="FVE-Spielmeldungen.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){el("adminMsg").textContent=e.message;}};
-</script><script>
-(() => {
-  const box=document.getElementById('appInstall'), button=document.getElementById('installApp'), help=document.getElementById('installHelp');
-  const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  let installPrompt=null;
-  if(!installed())box.hidden=false;
-  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(!installed())box.hidden=false;});
-  window.addEventListener('appinstalled',()=>{box.hidden=true;installPrompt=null;});
-  button.addEventListener('click',async()=>{
-    if(installed()){box.hidden=true;return;}
-    if(installPrompt){
-      const prompt=installPrompt;installPrompt=null;
-      try{await prompt.prompt();const choice=await prompt.userChoice;if(choice.outcome==='accepted'){box.hidden=true;return;}}catch{}
-    }
-    const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    const android=/Android/i.test(navigator.userAgent);
-    help.textContent=apple?'In Safari: Teilen → Zu Home-Bildschirm hinzufügen. Falls angezeigt, „Als Web-App öffnen“ aktivieren. Dann auf Hinzufügen tippen.':android?'Öffne das Chrome-Menü (⋮) und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“.':'Öffne das Browsermenü und wähle „App installieren“ oder „Zum Startbildschirm hinzufügen“, falls verfügbar.';
-    help.hidden=!help.hidden;button.setAttribute('aria-expanded',String(!help.hidden));
-  });
-  if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));}
-})();
-</script></body></html>
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#d73104">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/app-icon-180.png">
+  <link rel="icon" href="./assets/app-icon-192.png">
+  <title>FVE MatchCenter 11.0</title>
+  <style>
+    :root{--red:#d73104;--wine:#b82202;--dark:#b82202;--gold:#d4af37;--paper:#ffffff;--ink:#101010;--muted:#252525;--line:#dedede;--green:#267649}
+    *{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 10% 0%,#f7f7f7,transparent 55%),#f1f2f3}button{font:inherit;cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid #b68b2d;outline-offset:3px}[hidden]{display:none!important}
+    .top{background:radial-gradient(ellipse at 18% 0%,#ef4815,transparent 65%),linear-gradient(125deg,#b82202,#b82202);border-bottom:4px solid var(--gold);color:#fff;position:relative;overflow:hidden}.top::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(130deg,transparent 0 62px,#fff 63px 64px,transparent 65px 124px);opacity:.045;pointer-events:none}.header{max-width:1180px;padding:24px 23px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative;z-index:1}.identity{display:flex;align-items:center;gap:15px}.crest{width:63px;height:auto;filter:drop-shadow(0 5px 7px #31060b55)}.club{font-size:10px;font-weight:800;letter-spacing:1.75px;color:#ffe1a0}.brand{font-size:clamp(25px,4vw,36px);line-height:1.1;font-weight:850;letter-spacing:-1.3px}.brand span{color:#f3ce78}.caption{font-size:12px;color:#ffffff;margin-top:3px}
+    main{max-width:1180px;margin:auto;padding:21px 22px 40px}.demo{background:#fff8e5;border:1px solid #e8d2a2;color:#77581c;padding:11px 15px;border-radius:12px;font-size:12px;margin:0 0 20px}.intro{margin:0 0 18px}.intro h1{font-size:clamp(28px,4vw,38px);letter-spacing:-1px;line-height:1.16;color:#d73104;margin:0 0 5px}.intro p{margin:0;color:var(--muted);font-size:14px}.eyebrow{font-size:10px;font-weight:850;color:#9c7423;letter-spacing:1.6px}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}.tab{background:#fafafa;color:#252525;padding:8px 12px;border-radius:9px;font-size:12px;font-weight:750;text-decoration:none;border:1px solid var(--line);display:inline-flex;align-items:center;min-height:44px}.tab.active{background:#d73104;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:17px}.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 32px #42151c12;overflow:hidden;display:flex;flex-direction:column}.panel-body{padding:18px;display:flex;flex-direction:column;flex:1;align-items:flex-start}.panel-heading{font-size:18px;font-weight:850;color:#d73104;margin:12px 0 6px;letter-spacing:-.3px}.panel p{font-size:13px;color:var(--muted);margin:0 0 18px;flex:1}.badge{display:inline-flex;align-items:center;gap:5px;border-radius:30px;background:#efe9e1;color:#252525;font-weight:800;font-size:10px;padding:4px 8px;white-space:nowrap}.badge.ready{background:#e8f4eb;color:#2d6d42}.badge.preview{background:#fff0c8;color:#815c13}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:10px;padding:12px 13px;font-size:13px;font-weight:800;background:linear-gradient(115deg,#d73104,#d73104);color:white;min-height:44px}.btn.gold{background:#f2e5c4;color:#604721;border:1px solid #dfc995}.panel .hint{font-size:12px;color:#252525;margin:12px 0 0;flex:auto}.foot{text-align:center;color:#252525;font-size:12px;margin-top:27px}
+    @media(max-width:740px){main{padding:15px 12px 30px}.header{padding:17px 12px}.crest{width:47px}.identity{gap:9px}.club{font-size:8px;letter-spacing:1px}.grid{gap:12px}}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="header"><div class="identity"><img class="crest" src="assets/fve-crest.svg" alt="FVE-Vereinswappen"><div><div class="club">FV 1920 EPPERTSHAUSEN E.V.</div><div class="brand">FVE <span>MatchCenter</span></div><div class="caption">Ein Verein. Ein Team. Ein FVE.</div></div></div></div></header>
+  <main>
+    <div class="demo"><strong>ENTWICKLUNGSVORSCHAU 11.0</strong> · Kalender und Live-Center zeigen Vorschau-Daten. Keine Speicherung oder Push-Nachrichten aus diesen Vorschauen.</div>
+    <div class="intro" id="start"><div class="eyebrow">DEIN VEREIN · ALLES AN EINEM ORT</div><h1>Willkommen beim FVE</h1><p>Spiele, Training und Vereinsorganisation – zentral erreichbar.</p></div>
+    <nav class="tabs" aria-label="Hauptnavigation">
+      <a class="tab active" href="#start" aria-current="page">Startseite</a><a class="tab" href="spielplan-offiziell.html">Spielplan</a><a class="tab" href="trainingsplan.html">Trainingsplan</a><a class="tab" href="calendar-preview-standalone.html#lanes">Sportplatzbelegung</a><a class="tab" href="freundschaftsspielmelder.html">Freundschaftsspielmelder</a><a class="tab" href="freundschaftsspielmelder.html">Trainerbereich</a><a class="tab" href="live-center-preview.html">Live-Center</a><a class="tab" href="#news">Vereinsnachrichten</a><a class="tab" href="#helfer">Helferbereich</a><a class="tab" href="#installation">App-Installation</a>
+    </nav>
+    <div class="grid">
+      <section class="panel" id="spielplan"><div class="panel-body"><span class="badge ready">FUSSBALL.DE</span><h2 class="panel-heading">Spielplan</h2><p>Offizielle Begegnungen und Ergebnisse direkt von FUSSBALL.DE.</p><a class="btn" href="spielplan-offiziell.html">Offiziellen Spielplan öffnen</a><a class="hint" href="calendar-preview-standalone.html#events">Vereinskalender und Import</a></div></section>
+      <section class="panel" id="training"><div class="panel-body"><span class="badge ready">Jugend</span><h2 class="panel-heading">Trainingsplan</h2><p>Trainingszeiten und Trainingsorte aller Mannschaften auf einen Blick.</p><a class="btn" href="trainingsplan.html">Trainingszeiten ansehen</a></div></section>
+      <section class="panel" id="platz"><div class="panel-body"><span class="badge preview">Vorschau</span><h2 class="panel-heading">Sportplatzbelegung</h2><p>Spielflächen, Zeitachsen und Überschneidungen prüfen.</p><a class="btn" href="calendar-preview-standalone.html#lanes">Belegung öffnen</a></div></section>
+      <section class="panel" id="melder"><div class="panel-body"><span class="badge ready">Geschützter Zugang</span><h2 class="panel-heading">Freundschaftsspielmelder</h2><p>Freundschaftsspiele wie gewohnt melden.</p><a class="btn" href="freundschaftsspielmelder.html">Zum Melder</a></div></section>
+      <section class="panel" id="trainer"><div class="panel-body"><span class="badge ready">Geschützter Zugang</span><h2 class="panel-heading">Trainerbereich</h2><p>Bestehender Vereinszugang für Trainer und Jugendleitung mit Verwaltung und Archiv.</p><a class="btn" href="freundschaftsspielmelder.html">Anmelden</a></div></section>
+      <section class="panel" id="live"><div class="panel-body"><span class="badge preview">Interaktive Vorschau</span><h2 class="panel-heading">Live-Center</h2><p>Spielstände, Begegnungen und Demo-Tormeldungen im Originaldesign.</p><a class="btn" href="live-center-preview.html">Live-Center öffnen</a></div></section>
+      <section class="panel" id="news"><div class="panel-body"><span class="badge">In Vorbereitung</span><h2 class="panel-heading">Vereinsnachrichten</h2><p>Neuigkeiten rund um den FVE.</p></div></section>
+      <section class="panel" id="helfer"><div class="panel-body"><span class="badge">In Vorbereitung</span><h2 class="panel-heading">Helferbereich</h2><p>Helfereinsätze und Unterstützung bei Vereinsveranstaltungen.</p></div></section>
+      <section class="panel" id="installation"><div class="panel-body"><span class="badge ready">Kostenlos</span><h2 class="panel-heading">App-Installation</h2><p>Das MatchCenter direkt auf dem Startbildschirm öffnen.</p><button class="btn gold" id="installApp" type="button">App installieren</button><div class="hint" id="installHelp" role="status" hidden></div></div></section>
+    </div>
+    <div class="foot">FV 1920 Eppertshausen e.V. · MatchCenter 11.0 · Entwicklung</div>
+  </main>
+  <script>
+    const installButton=document.getElementById('installApp'), help=document.getElementById('installHelp');
+    let promptEvent=null;
+    const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+    function updateInstall(){if(installed()){installButton.hidden=true;help.hidden=false;help.textContent='Die App ist bereits installiert.';}}
+    window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();promptEvent=event;});
+    window.addEventListener('appinstalled',()=>{promptEvent=null;updateInstall();});
+    installButton.addEventListener('click',async()=>{
+      if(installed()){updateInstall();return;}
+      if(promptEvent){const event=promptEvent;promptEvent=null;await event.prompt();await event.userChoice;return;}
+      help.hidden=false;help.textContent=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'In Safari: Teilen → Zum Home-Bildschirm → Hinzufügen.':/Android/i.test(navigator.userAgent)?'Im Chrome-Menü (⋮): App installieren oder Zum Startbildschirm hinzufügen.':'Im Browser-Menü: App installieren bzw. als App speichern (falls unterstützt).';
+    });
+    updateInstall();
+    if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));
+  </script>
+</body>
+</html>

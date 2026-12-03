@@ -15,6 +15,8 @@ Entwicklungszweig. Nicht in Produktion bereitgestellt.
 
 ## Nächste Schritte
 
+Stand 03.12.2026: Die privaten Kalendervorschauen können wiederholte berechtigte CSV-Exporte anhand der offiziellen Spielnummer zusammenführen und Absagen bzw. Verlegungen sichtbar machen. Fehlende Zeilen werden nicht als Absage interpretiert; eine Status-Spalte ist für Aktualisierungen erforderlich. Die Daten bleiben in der Sitzung. Die automatische Anbindung benötigt noch einen bestätigten Datenzugang; Widgets dienen der Anzeige, nicht dem strukturierten Datenimport. Keine produktive Migration oder externe Datenverbindung eingerichtet.
+
 1. Tatsächliche FVE-Plätze und Teilflächen, Wechselzeiten und Jugend-Spielzeitprofile bestätigen.
 2. Eine reale Beispiel-CSV aus dem berechtigten DFBnet-Vereinsspielplan oder der Spielstättenbelegung bereitstellen. Falls kein strukturierter Export verfügbar ist, offiziellen Datenzugang abklären. Ein eingebettetes Widget allein ist keine verlässliche Kollisionsdatenquelle.
 3. Geschützte Import- und Kalender-API in den Worker integrieren. Import-Vorschau, manuelle Platzzuordnung, Abgleich und Aktualitätsanzeige, Wochenansicht und konfliktfreie Zeitvorschläge im Jugendleiter-Dashboard.

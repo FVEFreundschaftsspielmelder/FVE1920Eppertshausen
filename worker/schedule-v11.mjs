@@ -75,7 +75,7 @@ export function expandTrainingSlots(rules,from,to,exceptions=[]){
       const start=ex?.start||rule.start,end=ex?.end||rule.end;
       const fromMinute=wallMinute(date,start),toMinute=wallMinute(date,end);
       if(fromMinute===null||toMinute===null||toMinute<=fromMinute)continue;
-      out.push({id:'training:'+rule.id+':'+date,kind:'training',date,time:start,team:rule.team,opponent:'Training',home:true,status:'scheduled',resourceId:ex?.resourceId??rule.resourceId,duration:{play:toMinute-fromMinute,break:0,before:0,after:0}});
+      out.push({id:'training:'+rule.id+':'+date,kind:'training',date,time:start,team:rule.team,opponent:'Training',home:true,status:'scheduled',resourceId:ex?.resourceId??rule.resourceId,venue:rule.venue,allocationNote:rule.allocationNote,endTime:end,duration:{play:toMinute-fromMinute,break:0,before:0,after:0}});
     }
   }
   return out;

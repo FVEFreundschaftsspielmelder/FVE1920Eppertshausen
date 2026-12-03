@@ -35,7 +35,7 @@
     },
     {
       "id": "kunstrasen-h1",
-      "label": "Kunstrasen – Hälfte 1",
+      "label": "Kunstrasen – vorne",
       "units": [
         "kunstrasen-haelfte-1"
       ],
@@ -46,7 +46,7 @@
     },
     {
       "id": "kunstrasen-h2",
-      "label": "Kunstrasen – Hälfte 2",
+      "label": "Kunstrasen – hinten",
       "units": [
         "kunstrasen-haelfte-2"
       ],
@@ -57,7 +57,7 @@
     },
     {
       "id": "kleinfeld-1",
-      "label": "Kleinfeld 1 (Handballfeld)",
+      "label": "Handballfeld vorne",
       "units": [
         "kleinfeld-1"
       ],
@@ -69,7 +69,7 @@
     },
     {
       "id": "kleinfeld-2",
-      "label": "Kleinfeld 2 (Handballfeld)",
+      "label": "Handballfeld hinten",
       "units": [
         "kleinfeld-2"
       ],
@@ -130,6 +130,30 @@
     }
   },
   "locationAliases": {},
+  "trainingRules": [
+    {"id":"minikicker-5","team":"Minikicker","weekday":5,"start":"15:45","end":"16:45","venue":"Kunstrasen vorne","resourceId":"kunstrasen-h1"},
+    {"id":"g1-3","team":"G1","weekday":3,"start":"16:00","end":"17:30","venue":"Handballfeld vorne","resourceId":"kleinfeld-1"},
+    {"id":"g1-5","team":"G1","weekday":5,"start":"16:00","end":"17:30","venue":"Handballfeld vorne","resourceId":"kleinfeld-1"},
+    {"id":"f1-3","team":"F1","weekday":3,"start":"16:30","end":"18:00","venue":"Handballfeld hinten","resourceId":"kleinfeld-2"},
+    {"id":"f1-5","team":"F1","weekday":5,"start":"16:30","end":"18:00","venue":"Handballfeld hinten","resourceId":"kleinfeld-2"},
+    {"id":"e1-1","team":"E1","weekday":1,"start":"17:00","end":"18:30","venue":"Kunstrasen hinten","resourceId":"kunstrasen-h2"},
+    {"id":"e1-4","team":"E1","weekday":4,"start":"17:00","end":"18:30","venue":"Kunstrasen hinten","resourceId":"kunstrasen-h2"},
+    {"id":"e2-3","team":"E2","weekday":3,"start":"16:30","end":"18:00","venue":"Kunstrasen hinten","resourceId":"kunstrasen-h2"},
+    {"id":"e2-5","team":"E2","weekday":5,"start":"16:30","end":"18:00","venue":"Kunstrasen hinten","resourceId":"kunstrasen-h2","allocationNote":"Freitag 17:30–18:00: gemeinsame Nutzung E2/D2 erlaubt; bei freiem Handballfeld Ausweichen nach Absprache möglich."},
+    {"id":"d1-2","team":"D1","weekday":2,"start":"17:30","end":"19:00","venue":"Kunstrasen vorne","resourceId":"kunstrasen-h1"},
+    {"id":"d1-5","team":"D1","weekday":5,"start":"17:30","end":"19:00","venue":"Kunstrasen vorne","resourceId":"kunstrasen-h1"},
+    {"id":"d2-2","team":"D2","weekday":2,"start":"17:00","end":"18:30","venue":"Kunstrasen hinten","resourceId":"kunstrasen-h2"},
+    {"id":"d2-5","team":"D2","weekday":5,"start":"17:30","end":"19:00","venue":"Kunstrasen hinten","resourceId":"kunstrasen-h2","allocationNote":"Freitag 17:30–18:00: gemeinsame Nutzung E2/D2 erlaubt; bei freiem Handballfeld Ausweichen nach Absprache möglich."},
+    {"id":"c1-1","team":"C1","weekday":1,"start":"17:30","end":"19:00","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Flexible gemeinsame Großfeldnutzung; bei Spielanfragen konkrete Teilfläche abstimmen."},
+    {"id":"c1-4","team":"C1","weekday":4,"start":"17:30","end":"19:00","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Flexible gemeinsame Großfeldnutzung; bei Spielanfragen konkrete Teilfläche abstimmen."},
+    {"id":"b1-1","team":"B1","weekday":1,"start":"18:30","end":"20:00","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Flexible gemeinsame Großfeldnutzung; bei Spielanfragen konkrete Teilfläche abstimmen."},
+    {"id":"b1-3","team":"B1","weekday":3,"start":"18:30","end":"20:00","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Flexible gemeinsame Großfeldnutzung; bei Spielanfragen konkrete Teilfläche abstimmen."},
+    {"id":"a1-1","team":"A1","weekday":1,"start":"19:00","end":"20:30","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Flexible gemeinsame Großfeldnutzung; bei Spielanfragen konkrete Teilfläche abstimmen."},
+    {"id":"a1-3","team":"A1","weekday":3,"start":"18:30","end":"20:00","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Flexible gemeinsame Großfeldnutzung; bei Spielanfragen konkrete Teilfläche abstimmen."},
+    {"id":"a1-5","team":"A1","weekday":5,"start":"19:00","end":"20:30","venue":"Großfeld · flexible Aufteilung","resourceId":"kunstrasen-gross","allocationNote":"Flexible gemeinsame Großfeldnutzung; bei Spielanfragen konkrete Teilfläche abstimmen."}
+  ],
+  "trainingExceptions": [],
+  "trainingSource": "Neue Trainingszeiten Jugend.docx und Platzzuordnung durch Jugendleitung – Stand 03.12.2026; Ferien nicht bestätigt",
   "pending": [
     "Bestätigen der tatsächlichen Platzhälften und Wechselpuffer.",
     "F-/G-Spielzeiten je Spielform hinterlegen.",

@@ -47,3 +47,16 @@ export function previewImport(parsed,mapping,settings){
   }
   return {games,errors,unassigned:games.filter(m=>m.home&&!m.resourceId).length};
 }
+
+// Match by official ID, never by team name or kickoff. A missing row is not a cancellation.
+export function reconcileSchedule(previous,incoming){
+  const byId=new Map(previous.filter(g=>g.officialId).map(g=>[g.officialId,g]));
+  const changes=[];
+  for(const game of incoming){
+    const old=byId.get(game.officialId);
+    if(!old)changes.push({type:'new',game});
+    else if(old.status!==game.status||old.date!==game.date||old.time!==game.time||old.venue!==game.venue||old.resourceId!==game.resourceId||old.team!==game.team||old.opponent!==game.opponent||old.home!==game.home||old.competitionType!==game.competitionType)changes.push({type:'updated',game,previous:old});
+    byId.set(game.officialId,{...game,id:game.officialId});
+  }
+  return {games:[...byId.values()],changes};
+}

@@ -43,7 +43,9 @@ export function durationFor(match,settings){
 function invalidResourceReason(match,settings){
   const key=match.profile||profileKey(match.team);
   const rule=settings.resourceRules?.find(r=>r.profile===key&&r.competitionTypes.includes(match.competitionType));
-  return rule&&!rule.allowedResourceIds.includes(match.resourceId)?rule.reason:null;
+  if(!rule||rule.allowedResourceIds.includes(match.resourceId))return null;
+  if(match.exceptionApproved===true&&rule.exceptionResourceIds?.includes(match.resourceId))return null;
+  return rule.reason;
 }
 function interval(match,settings){
   if(invalidResourceReason(match,settings))return null;

@@ -152,6 +152,19 @@ body:has(#login.hidden) .foot{color:#766a66;padding:6px 16px 30px}
 .install-help{font-size:12px;line-height:1.5;color:#6b5354;padding:11px 1px 0}
 .app-install-button:focus-visible{outline:2px solid #c2943c;outline-offset:2px}
 @media(display-mode:standalone){.app-install{display:none!important}}
+
+/* Dieselbe .app-header-Leiste vor und nach der Anmeldung. */
+body:has(#login:not(.hidden)) {
+  display:block;
+  padding:0;
+}
+body:has(#login:not(.hidden)) > .app-header { display:block; }
+#login.welcome-card {
+  display:block;
+  max-width:440px;
+  margin:16px auto;
+}
+#login .welcome-brand { display:none; }
 </style><meta name="theme-color" content="#7c111b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="FVE MatchCenter"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png"></head><body><header class="app-header"><div class="app-header-inner"><div class="app-identity"><img src="assets/fve-crest.svg" alt="FVE Vereinswappen" width="66" height="80"><div><div class="club">FV 1920 EPPERTSHAUSEN E.V.</div><h1>FVE <span>MatchCenter</span></h1><p>Freundschaftsspiel-Melder · Version 10.0</p></div></div><div class="app-header-meta"><span>Ein Verein. Ein Team. Ein FVE.</span><small>© Markus Beier</small></div></div></header><main id="login" class="card welcome-card" aria-label="FVE MatchCenter Anmeldung">
   <section class="welcome-brand" aria-label="FV 1920 Eppertshausen">
     <div class="welcome-kicker"><span></span> FV 1920 EPPERTSHAUSEN E.V.</div>
